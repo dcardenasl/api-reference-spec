@@ -20,6 +20,7 @@ Aún no hay una versión en curso.
 - [ ] **ARS-5: Reglas Spectral y lint.** Plan: [v0.1](docs/plan/2026-12-21-v0.1-implementacion.md). Depende de: ARS-3, ARS-4. Archivos: `.spectral.yaml`, `conformance/lint.sh`. Aceptación: (1) el script de lint falla con un contrato inválido y pasa con el vigente. Pruebas: `sh conformance/lint.sh`. → `feat(conformance): add spectral rules and lint script [ARS-5]`
 - [ ] **ARS-6: Escenarios Hurl de auth.** Plan: [v0.1](docs/plan/2026-12-21-v0.1-implementacion.md). Depende de: ARS-2. Archivos: `conformance/hurl/auth.hurl`. Aceptación: (1) los escenarios de login, rotación de refresh y logout tienen sintaxis Hurl válida. Pruebas: `hurlfmt --check conformance/hurl/auth.hurl`. → `test(conformance): add auth scenarios [ARS-6]`
 - [ ] **ARS-7: Escenarios Hurl de RBAC y usuarios.** Plan: [v0.1](docs/plan/2026-12-21-v0.1-implementacion.md). Depende de: ARS-2. Archivos: `conformance/hurl/rbac.hurl`. Aceptación: (1) los escenarios de roles y usuarios tienen sintaxis Hurl válida. Pruebas: `hurlfmt --check conformance/hurl/rbac.hurl`. → `test(conformance): add rbac scenarios [ARS-7]`
+- [ ] **ARS-8: Escenarios Hurl de catálogo.** Plan: [v0.1](docs/plan/2026-12-21-v0.1-implementacion.md). Depende de: ARS-3. Archivos: `conformance/hurl/catalogo.hurl`. Aceptación: (1) los escenarios de catálogo, paginación y errores tienen sintaxis Hurl válida. Pruebas: `hurlfmt --check conformance/hurl/catalogo.hurl`. → `test(conformance): add catalog scenarios [ARS-8]`
 
 ## Versiones planificadas
 
