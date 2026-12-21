@@ -11,8 +11,8 @@
   },
   "manifiestos": [],
   "comandos": {
-    "rapido": "",
-    "completo": "",
+    "rapido": "python3 .dcl/dcl.py doc-check",
+    "completo": "python3 .dcl/dcl.py doc-check",
     "build": ""
   },
   "changelog": "CHANGELOG.md",
