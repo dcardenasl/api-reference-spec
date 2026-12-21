@@ -11,6 +11,10 @@ Preparar el plan de la versión v0.1 en `docs/plan/`.
 
 Aún no hay una versión en curso.
 
+### v0.1: especificación y suite de conformidad
+
+- [ ] **ARS-1: Documento de dominio.** Plan: [v0.1](docs/plan/2026-12-21-v0.1-implementacion.md). Depende de: nada. Archivos: `docs/dominio.md`. Aceptación: (1) el documento define entidades, campos, reglas y los roles admin y user. Pruebas: `grep -q 'admin' docs/dominio.md && grep -q 'audit' docs/dominio.md`. → `docs(domain): define entities rules and roles [ARS-1]`
+
 ## Versiones planificadas
 
 Las versiones aprobadas cuyo plan está listo pueden tener una cola preparada aquí. No es ejecutable hasta que David apruebe iniciar la versión y se cumplan sus dependencias.
