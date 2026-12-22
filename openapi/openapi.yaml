@@ -46,6 +46,14 @@ paths:
     $ref: './users.yaml#/paths/~1api~1v1~1users~1me'
   /api/v1/users/{id}:
     $ref: './users.yaml#/paths/~1api~1v1~1users~1{id}'
+  /api/v1/categories:
+    $ref: './catalog.yaml#/paths/~1api~1v1~1categories'
+  /api/v1/categories/{id}:
+    $ref: './catalog.yaml#/paths/~1api~1v1~1categories~1{id}'
+  /api/v1/products:
+    $ref: './catalog.yaml#/paths/~1api~1v1~1products'
+  /api/v1/products/{id}:
+    $ref: './catalog.yaml#/paths/~1api~1v1~1products~1{id}'
 components:
   securitySchemes:
     bearerAuth:
