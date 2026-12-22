@@ -5,6 +5,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versio
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-22
+
+Closed locally; not published.
+
 ### Added
 - OpenAPI 3.1 contract with 26 operations: health, auth, users, categories, products, asynchronous exports and audit.
 - Domain description and implementer guide.

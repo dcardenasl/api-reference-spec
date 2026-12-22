@@ -5,11 +5,12 @@ Reglas en el [protocolo de trabajo](docs/protocols/protocolo-trabajo.md).
 
 ## Siguiente paso
 
-Preparar el plan de la versión v0.1 en `docs/plan/`.
+v0.1 verificada en `dev` ([informe](docs/verification/v0.1.md)). Falta que David decida la publicación.
 
 ## Cola activa
 
-Aún no hay una versión en curso.
+v0.1 en `dev`, sin publicar. ARS-1, ARS-1-S y ARS-13 quedaron cerradas con límite; sus sucesoras (ARS-1-V y ARS-13-S)
+completaron lo pendiente.
 
 ### v0.1: especificación y suite de conformidad
 
@@ -36,7 +37,20 @@ Plan: docs/plan/<fecha>-v0.1-implementacion.md · ADR: docs/adr/0001-<tema>.md �
 Verificaciones que no se pudieron ejecutar. Se cierran solo con evidencia escrita.
 Revisión en cada release con `dcl gate-report`.
 
-(ninguno)
+- [ ] **V01-SUITE-REAL: Ejecutar la suite contra una implementación.** **Pendiente, sin evidencia:** no existe ninguna API.
+  Se cierra cuando la primera referencia (v0.2) pase `sh conformance/run.sh <BASE_URL>` con código 0 y la salida adjunta.
+  Tipo: verificacion. Dueño: DCL. Abierto: v0.1.
+- [ ] **V01-ANEXO-ACLARAR: Puntos que el Anexo A no fija.** **Pendiente, sin evidencia:** ruta de health, refresh
+  desconocido, email mal formado en login, máximo de `q` y `WWW-Authenticate` comparado de forma exacta. Se cierra con
+  la decisión de David antes de v0.2.
+  Tipo: verificacion. Dueño: David. Abierto: v0.1.
+- [ ] **V01-COBERTURA: Reglas del Anexo A sin escenario.** **Pendiente, sin evidencia:** observaciones O-5 y O-6 del
+  informe de v0.1. Se cierra con escenarios ejecutados contra v0.2 o con su paso a la Reserva por decisión de David.
+  Tipo: verificacion. Dueño: DCL. Abierto: v0.1.
+- [ ] **V01-SCRIPTS: Diferencias de los scripts con la guía del plan.** **Pendiente, sin evidencia:** espera de salud de
+  `run.sh`, contraseña en la línea de comandos, `HURL_BIN` y `lint.sh --self-test` (O-7 a O-9 del informe). Se cierra con
+  los cambios o con la enmienda del plan.
+  Tipo: verificacion. Dueño: DCL. Abierto: v0.1.
 
 <!-- Formato de un gate:
 
