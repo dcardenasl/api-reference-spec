@@ -4,3 +4,12 @@ All notable changes to this project are documented here.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning follows [SemVer](https://semver.org/).
 
 ## [Unreleased]
+
+### Added
+- OpenAPI 3.1 contract with 26 operations: health, auth, users, categories, products, asynchronous exports and audit.
+- Domain description and implementer guide.
+- Black-box conformance suite in Hurl, with a single entry script and a contract coverage check. It has not been run
+  against any implementation yet.
+- Spectral ruleset and lint script covering the root contract and every area file.
+- Accepted decision records for the contract conventions and the conformance suite.
+- MIT license.
