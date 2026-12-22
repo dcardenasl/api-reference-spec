@@ -93,6 +93,7 @@ entry_id: jsonpath "$.data[0].id"
 jsonpath "$.meta.total" == 1
 jsonpath "$.data" count == 1
 jsonpath "$.data[0].action" == "create"
+jsonpath "$.data[0].entity_type" == "product"
 jsonpath "$.data[0].id" matches /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
 jsonpath "$.data[0].changes.before" == null
 jsonpath "$.data[0].changes.after" exists
@@ -105,6 +106,7 @@ HTTP 200
 jsonpath "$.meta.total" == 1
 jsonpath "$.data" count == 1
 jsonpath "$.data[0].action" == "update"
+jsonpath "$.data[0].entity_type" == "product"
 jsonpath "$.data[0].changes.before.price_cents" == 100
 jsonpath "$.data[0].changes.after.price_cents" == 250
 
@@ -116,6 +118,7 @@ HTTP 200
 jsonpath "$.meta.total" == 1
 jsonpath "$.data" count == 1
 jsonpath "$.data[0].action" == "delete"
+jsonpath "$.data[0].entity_type" == "product"
 jsonpath "$.data[0].changes.before" exists
 jsonpath "$.data[0].changes.after" == null
 
@@ -207,6 +210,7 @@ Authorization: Bearer {{admin_token}}
 }
 HTTP 201
 [Captures]
+member_id: jsonpath "$.id"
 user_email: jsonpath "$.email"
 
 # op: login
@@ -236,3 +240,120 @@ HTTP 403
 [Asserts]
 header "Content-Type" contains "application/problem+json"
 jsonpath "$.status" == 403
+
+# Audit entries for a category: create, update and delete a fresh one.
+# op: createCategory
+POST {{base_url}}/api/v1/categories
+Authorization: Bearer {{admin_token}}
+{
+  "name": "aud2-{{newUuid}}"
+}
+HTTP 201
+[Captures]
+category2_id: jsonpath "$.id"
+
+# op: updateCategory
+PATCH {{base_url}}/api/v1/categories/{{category2_id}}
+Authorization: Bearer {{admin_token}}
+{
+  "name": "aud3-{{newUuid}}"
+}
+HTTP 200
+
+# op: deleteCategory
+DELETE {{base_url}}/api/v1/categories/{{category2_id}}
+Authorization: Bearer {{admin_token}}
+HTTP 204
+
+# op: listAuditEntries
+GET {{base_url}}/api/v1/audit-entries?entity_id={{category2_id}}&action=create
+Authorization: Bearer {{admin_token}}
+HTTP 200
+[Asserts]
+jsonpath "$.meta.total" == 1
+jsonpath "$.data[0].action" == "create"
+jsonpath "$.data[0].entity_type" == "category"
+jsonpath "$.data[0].entity_id" == "{{category2_id}}"
+
+# op: listAuditEntries
+GET {{base_url}}/api/v1/audit-entries?entity_id={{category2_id}}&action=update
+Authorization: Bearer {{admin_token}}
+HTTP 200
+[Asserts]
+jsonpath "$.meta.total" == 1
+jsonpath "$.data[0].action" == "update"
+jsonpath "$.data[0].entity_type" == "category"
+jsonpath "$.data[0].entity_id" == "{{category2_id}}"
+
+# op: listAuditEntries
+GET {{base_url}}/api/v1/audit-entries?entity_id={{category2_id}}&action=delete
+Authorization: Bearer {{admin_token}}
+HTTP 200
+[Asserts]
+jsonpath "$.meta.total" == 1
+jsonpath "$.data[0].action" == "delete"
+jsonpath "$.data[0].entity_type" == "category"
+jsonpath "$.data[0].entity_id" == "{{category2_id}}"
+
+# Audit entries for a user: update and delete the member created above (its create entry is read here too).
+# op: updateUser
+PATCH {{base_url}}/api/v1/users/{{member_id}}
+Authorization: Bearer {{admin_token}}
+{
+  "name": "Audit Member Renamed"
+}
+HTTP 200
+
+# op: deleteUser
+DELETE {{base_url}}/api/v1/users/{{member_id}}
+Authorization: Bearer {{admin_token}}
+HTTP 204
+
+# op: listAuditEntries
+GET {{base_url}}/api/v1/audit-entries?entity_id={{member_id}}&action=create
+Authorization: Bearer {{admin_token}}
+HTTP 200
+[Asserts]
+jsonpath "$.meta.total" == 1
+jsonpath "$.data[0].action" == "create"
+jsonpath "$.data[0].entity_type" == "user"
+jsonpath "$.data[0].entity_id" == "{{member_id}}"
+body not contains "password"
+
+# op: listAuditEntries
+GET {{base_url}}/api/v1/audit-entries?entity_id={{member_id}}&action=update
+Authorization: Bearer {{admin_token}}
+HTTP 200
+[Asserts]
+jsonpath "$.meta.total" == 1
+jsonpath "$.data[0].action" == "update"
+jsonpath "$.data[0].entity_type" == "user"
+jsonpath "$.data[0].entity_id" == "{{member_id}}"
+body not contains "password"
+
+# op: listAuditEntries
+GET {{base_url}}/api/v1/audit-entries?entity_id={{member_id}}&action=delete
+Authorization: Bearer {{admin_token}}
+HTTP 200
+[Asserts]
+jsonpath "$.meta.total" == 1
+jsonpath "$.data[0].action" == "delete"
+jsonpath "$.data[0].entity_type" == "user"
+jsonpath "$.data[0].entity_id" == "{{member_id}}"
+body not contains "password"
+
+# An audit entry cannot be edited or removed: there is no PATCH or DELETE route.
+PATCH {{base_url}}/api/v1/audit-entries/{{entry_id}}
+Authorization: Bearer {{admin_token}}
+{
+  "action": "delete"
+}
+HTTP *
+[Asserts]
+status >= 404
+
+DELETE {{base_url}}/api/v1/audit-entries/{{entry_id}}
+Authorization: Bearer {{admin_token}}
+HTTP *
+[Asserts]
+status >= 404

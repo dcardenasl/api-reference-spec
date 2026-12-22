@@ -14,6 +14,13 @@ fi
 echo "lint: checking openapi/openapi.yaml (must pass)"
 $SPECTRAL lint openapi/openapi.yaml --fail-severity warn
 
+# Each area file is a full OpenAPI document, so it is linted on its own with the full ruleset, oas3-schema included.
+# This is what catches an invalid key in an operation that the root file only reaches through a path item `$ref`.
+for area in auth users catalog jobs audit; do
+  echo "lint: checking openapi/$area.yaml (must pass)"
+  $SPECTRAL lint "openapi/$area.yaml" --fail-severity warn
+done
+
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT INT TERM
 cp -R openapi "$tmp/openapi"

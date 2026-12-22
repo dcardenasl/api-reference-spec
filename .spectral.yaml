@@ -47,7 +47,14 @@ overrides:
   # Spectral 6.17.1 rejects any `$ref` path item in OpenAPI 3.1 (oas3-schema reports the path key as an unevaluated
   # property, even for a valid local reference). The root contract composes its paths from the area files with
   # path item `$ref`, as the plan requires, so the schema rule is switched off for the `paths` node of the root
-  # file only. The referenced operations are still checked by every other rule and by the schema rule elsewhere.
+  # file only. The referenced operations are covered by the schema rule because conformance/lint.sh lints each area
+  # file (auth, users, catalog, jobs, audit) as a full document; every other rule also applies to them.
   - files: ["openapi/openapi.yaml#/paths"]
     rules:
       oas3-schema: "off"
+  # The area files are linted as stand-alone documents. They carry no `servers` and no global `tags`: both live in the
+  # root file, which is linted with these two rules on.
+  - files: ["openapi/auth.yaml", "openapi/users.yaml", "openapi/catalog.yaml", "openapi/jobs.yaml", "openapi/audit.yaml"]
+    rules:
+      oas3-api-servers: "off"
+      operation-tag-defined: "off"
