@@ -1,26 +1,26 @@
-# ADR 0002: Suite de conformidad con Hurl y Spectral
+# ADR 0002: Conformance suite with Hurl and Spectral
 
 ## Status
 
-Proposed
+Accepted, 2026-12-22
 
 ## Context
 
-La spec solo sirve si cada referencia puede demostrar que la cumple con un comando reproducible, sin atar el
-repositorio a ningún lenguaje de las implementaciones.
+The spec is only useful if each reference can prove that it complies with one reproducible command, without tying the
+repository to any language used by the implementations.
 
 ## Decision
 
-- Los escenarios se escriben en Hurl, un archivo por área, y corren por HTTP contra una `BASE_URL`.
-- Spectral valida el OpenAPI con reglas propias del repositorio.
-- `conformance/run.sh <BASE_URL>` ejecuta lint y escenarios, falla con código distinto de cero y no requiere datos
-  precargados: la suite crea los suyos y recibe el primer admin por variable de entorno.
-- La suite no usa mock server con estado.
+- Scenarios are written in Hurl, one file per area, and run over HTTP against a `BASE_URL`.
+- Spectral validates the OpenAPI with rules owned by this repository.
+- `conformance/run.sh <BASE_URL>` runs the lint and the scenarios, exits non-zero on failure and needs no preloaded
+  data: the suite creates its own and receives the first admin through environment variables.
+- The suite does not use a stateful mock server.
 
 ## Consequences
 
-- Los escenarios son legibles en GitHub y neutrales al stack.
-- Hurl expresa bien flujos secuenciales y capturas, pero no hace pruebas basadas en propiedades: casos aleatorios
-  quedan fuera.
-- Sin una implementación, la suite solo se verifica en sintaxis. La verificación real queda como gate hasta la
-  primera referencia (v0.2).
+- Scenarios are readable on GitHub and neutral to the stack.
+- Hurl expresses sequential flows and captures well, but it does not do property-based testing: random cases are out
+  of scope.
+- Without an implementation, the suite is only verified for syntax. Real verification remains a gate until the first
+  reference (v0.2).
