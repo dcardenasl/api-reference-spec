@@ -77,7 +77,7 @@ header "Content-Type" contains "application/problem+json"
 jsonpath "$.type" == "urn:api-reference:problem:validation-error"
 jsonpath "$.title" exists
 jsonpath "$.status" == 422
-jsonpath "$.errors[?(@.field=='password')].code" includes "too_short"
+jsonpath "$.errors[?(@.field=='password')].code" == "too_short"
 
 # op: createUser
 POST {{base_url}}/api/v1/users
@@ -92,7 +92,7 @@ HTTP 422
 header "Content-Type" contains "application/problem+json"
 jsonpath "$.type" == "urn:api-reference:problem:validation-error"
 jsonpath "$.status" == 422
-jsonpath "$.errors[?(@.field=='email')].code" includes "invalid_format"
+jsonpath "$.errors[?(@.field=='email')].code" == "invalid_format"
 
 # op: createUser
 POST {{base_url}}/api/v1/users
@@ -108,7 +108,7 @@ HTTP 422
 header "Content-Type" contains "application/problem+json"
 jsonpath "$.type" == "urn:api-reference:problem:validation-error"
 jsonpath "$.status" == 422
-jsonpath "$.errors[?(@.field=='nickname')].code" includes "unknown_field"
+jsonpath "$.errors[?(@.field=='nickname')].code" == "unknown_field"
 
 # op: login
 POST {{base_url}}/api/v1/auth/login
@@ -219,7 +219,7 @@ HTTP 422
 header "Content-Type" contains "application/problem+json"
 jsonpath "$.type" == "urn:api-reference:problem:validation-error"
 jsonpath "$.status" == 422
-jsonpath "$.errors[?(@.field=='sort')].code" includes "invalid_value"
+jsonpath "$.errors[?(@.field=='sort')].code" == "invalid_value"
 
 # op: listUsers
 GET {{base_url}}/api/v1/users?per_page=0
@@ -228,7 +228,7 @@ HTTP 422
 [Asserts]
 header "Content-Type" contains "application/problem+json"
 jsonpath "$.status" == 422
-jsonpath "$.errors[?(@.field=='per_page')].code" includes "out_of_range"
+jsonpath "$.errors[?(@.field=='per_page')].code" == "out_of_range"
 
 # op: getUser
 GET {{base_url}}/api/v1/users/{{user_id}}
@@ -298,7 +298,7 @@ Authorization: Bearer {{admin_token}}
 HTTP 422
 [Asserts]
 header "Content-Type" contains "application/problem+json"
-jsonpath "$.errors[?(@.field=='email')].code" includes "invalid_format"
+jsonpath "$.errors[?(@.field=='email')].code" == "invalid_format"
 
 # op: updateUser
 PATCH {{base_url}}/api/v1/users/{{admin_id}}
@@ -436,7 +436,7 @@ HTTP 422
 header "Content-Type" contains "application/problem+json"
 jsonpath "$.type" == "urn:api-reference:problem:validation-error"
 jsonpath "$.status" == 422
-jsonpath "$.errors[?(@.field=='current_password')].code" includes "invalid_value"
+jsonpath "$.errors[?(@.field=='current_password')].code" == "invalid_value"
 
 # op: updateCurrentUser
 PATCH {{base_url}}/api/v1/users/me
@@ -448,7 +448,7 @@ HTTP 422
 [Asserts]
 header "Content-Type" contains "application/problem+json"
 jsonpath "$.status" == 422
-jsonpath "$.errors[?(@.field=='role')].code" includes "unknown_field"
+jsonpath "$.errors[?(@.field=='role')].code" == "unknown_field"
 
 # op: updateCurrentUser
 PATCH {{base_url}}/api/v1/users/me

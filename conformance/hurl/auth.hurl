@@ -77,7 +77,7 @@ HTTP 422
 header "Content-Type" contains "application/problem+json"
 jsonpath "$.type" == "urn:api-reference:problem:validation-error"
 jsonpath "$.status" == 422
-jsonpath "$.errors[?(@.field=='password' && @.code=='required')]" count == 1
+jsonpath "$.errors[?(@.field=='password' && @.code=='required')]" exists
 
 # login 422: invalid email format
 POST {{base_url}}/api/v1/auth/login
@@ -89,7 +89,7 @@ Content-Type: application/json
 HTTP 422
 [Asserts]
 header "Content-Type" contains "application/problem+json"
-jsonpath "$.errors[?(@.field=='email' && @.code=='invalid_format')]" count == 1
+jsonpath "$.errors[?(@.field=='email' && @.code=='invalid_format')]" exists
 
 # login 422: unknown field
 POST {{base_url}}/api/v1/auth/login
@@ -102,7 +102,7 @@ Content-Type: application/json
 HTTP 422
 [Asserts]
 header "Content-Type" contains "application/problem+json"
-jsonpath "$.errors[?(@.field=='extra' && @.code=='unknown_field')]" count == 1
+jsonpath "$.errors[?(@.field=='extra' && @.code=='unknown_field')]" exists
 
 # op: refreshToken
 POST {{base_url}}/api/v1/auth/refresh
@@ -176,7 +176,7 @@ HTTP 422
 [Asserts]
 header "Content-Type" contains "application/problem+json"
 jsonpath "$.type" == "urn:api-reference:problem:validation-error"
-jsonpath "$.errors[?(@.field=='refresh_token' && @.code=='required')]" count == 1
+jsonpath "$.errors[?(@.field=='refresh_token' && @.code=='required')]" exists
 
 # Fresh session for the logout scenarios
 POST {{base_url}}/api/v1/auth/login
@@ -225,7 +225,7 @@ HTTP 422
 [Asserts]
 header "Content-Type" contains "application/problem+json"
 jsonpath "$.type" == "urn:api-reference:problem:validation-error"
-jsonpath "$.errors[?(@.field=='refresh_token' && @.code=='required')]" count == 1
+jsonpath "$.errors[?(@.field=='refresh_token' && @.code=='required')]" exists
 
 # op: logout
 POST {{base_url}}/api/v1/auth/logout

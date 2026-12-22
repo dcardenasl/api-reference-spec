@@ -20,7 +20,6 @@ completaron lo pendiente.
 
 ### v0.1.1: correcciones de la suite
 
-- [ ] **ARS-15: Comparar bien los errores filtrados en la suite.** Archivos: `conformance/hurl/`, `CHANGELOG.md`. Aceptación: (1) Hurl returns one filtered match as a scalar: every `.code` assertion on a filtered errors path compares with == instead of includes, keeping the same field and code. Pruebas: `sh conformance/acceptance/ars-15.sh c1`. (2) No filtered path uses count: count == 1 becomes exists and count == 0 becomes not exists. Pruebas: `sh conformance/acceptance/ars-15.sh c2`. (3) No assertion is removed, the files still parse, and CHANGELOG notes the fix under Unreleased. Pruebas: `sh conformance/acceptance/ars-15.sh c3`. → `fix(conformance): compare filtered error matches correctly [ARS-15]`
 
 ## Versiones planificadas
 

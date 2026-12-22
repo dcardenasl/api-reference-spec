@@ -200,7 +200,7 @@ header "Content-Type" contains "application/problem+json"
 jsonpath "$.type" == "urn:api-reference:problem:validation-error"
 jsonpath "$.title" exists
 jsonpath "$.status" == 422
-jsonpath "$.errors[?(@.field=='category_id')].code" includes "invalid_format"
+jsonpath "$.errors[?(@.field=='category_id')].code" == "invalid_format"
 
 # op: createProductExport
 POST {{base_url}}/api/v1/products/exports

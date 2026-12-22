@@ -79,7 +79,7 @@ jsonpath "$.data[*].action" includes "delete"
 jsonpath "$.data[*].entity_type" includes "product"
 jsonpath "$.data[*].entity_id" includes "{{product_id}}"
 jsonpath "$.data[*].actor_id" includes "{{admin_id}}"
-jsonpath "$.data[?(@.actor_id!='{{admin_id}}')]" count == 0
+jsonpath "$.data[?(@.actor_id!='{{admin_id}}')]" not exists
 jsonpath "$.data[0].occurred_at" matches /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/
 body not contains "password"
 
@@ -146,7 +146,7 @@ header "Content-Type" contains "application/problem+json"
 jsonpath "$.type" == "urn:api-reference:problem:validation-error"
 jsonpath "$.title" exists
 jsonpath "$.status" == 422
-jsonpath "$.errors[?(@.field=='from')].code" includes "invalid_format"
+jsonpath "$.errors[?(@.field=='from')].code" == "invalid_format"
 
 # op: listAuditEntries
 GET {{base_url}}/api/v1/audit-entries

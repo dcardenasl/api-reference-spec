@@ -46,7 +46,7 @@ header "Content-Type" contains "application/problem+json"
 jsonpath "$.type" == "urn:api-reference:problem:validation-error"
 jsonpath "$.title" exists
 jsonpath "$.status" == 422
-jsonpath "$.errors[?(@.field=='name')].code" includes "required"
+jsonpath "$.errors[?(@.field=='name')].code" == "required"
 
 # op: createCategory
 POST {{base_url}}/api/v1/categories
@@ -59,7 +59,7 @@ HTTP 422
 header "Content-Type" contains "application/problem+json"
 jsonpath "$.type" == "urn:api-reference:problem:validation-error"
 jsonpath "$.status" == 422
-jsonpath "$.errors[?(@.field=='name')].code" includes "too_long"
+jsonpath "$.errors[?(@.field=='name')].code" == "too_long"
 
 # op: createCategory
 POST {{base_url}}/api/v1/categories
@@ -130,7 +130,7 @@ HTTP 422
 header "Content-Type" contains "application/problem+json"
 jsonpath "$.type" == "urn:api-reference:problem:validation-error"
 jsonpath "$.status" == 422
-jsonpath "$.errors[?(@.field=='body')].code" includes "required"
+jsonpath "$.errors[?(@.field=='body')].code" == "required"
 
 # op: updateCategory
 PATCH {{base_url}}/api/v1/categories/{{newUuid}}
@@ -193,7 +193,7 @@ HTTP 422
 [Asserts]
 header "Content-Type" contains "application/problem+json"
 jsonpath "$.status" == 422
-jsonpath "$.errors[?(@.field=='per_page')].code" includes "out_of_range"
+jsonpath "$.errors[?(@.field=='per_page')].code" == "out_of_range"
 
 # op: listCategories
 GET {{base_url}}/api/v1/categories
@@ -287,7 +287,7 @@ HTTP 422
 header "Content-Type" contains "application/problem+json"
 jsonpath "$.type" == "urn:api-reference:problem:validation-error"
 jsonpath "$.status" == 422
-jsonpath "$.errors[?(@.field=='price_cents')].code" includes "out_of_range"
+jsonpath "$.errors[?(@.field=='price_cents')].code" == "out_of_range"
 
 # op: createProduct
 POST {{base_url}}/api/v1/products
@@ -302,7 +302,7 @@ HTTP 422
 [Asserts]
 header "Content-Type" contains "application/problem+json"
 jsonpath "$.status" == 422
-jsonpath "$.errors[?(@.field=='price_cents')].code" includes "invalid_format"
+jsonpath "$.errors[?(@.field=='price_cents')].code" == "invalid_format"
 
 # op: createProduct
 POST {{base_url}}/api/v1/products
@@ -317,7 +317,7 @@ HTTP 422
 [Asserts]
 header "Content-Type" contains "application/problem+json"
 jsonpath "$.status" == 422
-jsonpath "$.errors[?(@.field=='category_id')].code" includes "unknown_reference"
+jsonpath "$.errors[?(@.field=='category_id')].code" == "unknown_reference"
 
 # op: createProduct
 POST {{base_url}}/api/v1/products
@@ -332,7 +332,7 @@ HTTP 422
 [Asserts]
 header "Content-Type" contains "application/problem+json"
 jsonpath "$.status" == 422
-jsonpath "$.errors[?(@.field=='sku')].code" includes "invalid_format"
+jsonpath "$.errors[?(@.field=='sku')].code" == "invalid_format"
 
 # op: createProduct
 POST {{base_url}}/api/v1/products
@@ -344,9 +344,9 @@ HTTP 422
 [Asserts]
 header "Content-Type" contains "application/problem+json"
 jsonpath "$.status" == 422
-jsonpath "$.errors[?(@.field=='sku')].code" includes "required"
-jsonpath "$.errors[?(@.field=='price_cents')].code" includes "required"
-jsonpath "$.errors[?(@.field=='category_id')].code" includes "required"
+jsonpath "$.errors[?(@.field=='sku')].code" == "required"
+jsonpath "$.errors[?(@.field=='price_cents')].code" == "required"
+jsonpath "$.errors[?(@.field=='category_id')].code" == "required"
 
 # op: listProducts
 GET {{base_url}}/api/v1/products?q={{token}}
@@ -440,7 +440,7 @@ HTTP 422
 header "Content-Type" contains "application/problem+json"
 jsonpath "$.type" == "urn:api-reference:problem:validation-error"
 jsonpath "$.status" == 422
-jsonpath "$.errors[?(@.field=='sort')].code" includes "invalid_value"
+jsonpath "$.errors[?(@.field=='sort')].code" == "invalid_value"
 
 # op: listProducts
 GET {{base_url}}/api/v1/products?category_id=not-a-uuid
@@ -449,7 +449,7 @@ HTTP 422
 [Asserts]
 header "Content-Type" contains "application/problem+json"
 jsonpath "$.status" == 422
-jsonpath "$.errors[?(@.field=='category_id')].code" includes "invalid_format"
+jsonpath "$.errors[?(@.field=='category_id')].code" == "invalid_format"
 
 # op: listProducts
 GET {{base_url}}/api/v1/products
@@ -517,7 +517,7 @@ HTTP 422
 header "Content-Type" contains "application/problem+json"
 jsonpath "$.type" == "urn:api-reference:problem:validation-error"
 jsonpath "$.status" == 422
-jsonpath "$.errors[?(@.field=='body')].code" includes "required"
+jsonpath "$.errors[?(@.field=='body')].code" == "required"
 
 # op: updateProduct
 PATCH {{base_url}}/api/v1/products/{{product1_id}}
@@ -540,7 +540,7 @@ HTTP 422
 [Asserts]
 header "Content-Type" contains "application/problem+json"
 jsonpath "$.status" == 422
-jsonpath "$.errors[?(@.field=='price_cents')].code" includes "out_of_range"
+jsonpath "$.errors[?(@.field=='price_cents')].code" == "out_of_range"
 
 # op: updateProduct
 PATCH {{base_url}}/api/v1/products/{{newUuid}}
