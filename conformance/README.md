@@ -45,3 +45,17 @@ sh conformance/run.sh --lint
 | 2 | Usage error: bad arguments or missing `ADMIN_EMAIL` / `ADMIN_PASSWORD`. |
 | 3 | Hurl is not available. |
 | 4 | The API did not become healthy. |
+
+## Coverage
+
+`coverage.sh` compares the `operationId` values of `openapi/*.yaml` with the `# op: <operationId>` markers of
+`hurl/*.hurl`. It needs no running API and no credentials:
+
+```sh
+sh conformance/coverage.sh
+```
+
+It prints `coverage: 26/26 operations have a scenario` and exits 0 when they match. Otherwise it names each operation
+without a scenario, each marker without an operation and each `operationId` that is duplicated in the contract, and exits 1.
+Several scenarios may carry the same marker; only the contract must keep each `operationId` unique. `--help` shows the usage; exit code 2 is a usage
+error.
