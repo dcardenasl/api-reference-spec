@@ -1,0 +1,10 @@
+# Minimal ruleset: without a ruleset Spectral exits with code 2. ARS-5 adds the project rules.
+extends: ["spectral:oas"]
+overrides:
+  # Spectral 6.17.1 rejects any `$ref` path item in OpenAPI 3.1 (oas3-schema reports the path key as an unevaluated
+  # property, even for a valid local reference). The root contract composes its paths from the area files with
+  # path item `$ref`, as the plan requires, so the schema rule is switched off for the `paths` node of the root
+  # file only. The referenced operations are still checked by every other rule and by the schema rule elsewhere.
+  - files: ["openapi/openapi.yaml#/paths"]
+    rules:
+      oas3-schema: "off"
