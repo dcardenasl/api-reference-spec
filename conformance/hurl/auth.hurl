@@ -255,3 +255,207 @@ Content-Type: application/json
   "refresh_token": "{{newUuid}}{{newUuid}}"
 }
 HTTP 204
+
+# Protected operations without a token: each answers 401 with WWW-Authenticate (one request per operation).
+
+# op: logout
+POST {{base_url}}/api/v1/auth/logout
+Content-Type: application/json
+{}
+HTTP 401
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+header "WWW-Authenticate" == "Bearer"
+jsonpath "$.status" == 401
+
+# op: listUsers
+GET {{base_url}}/api/v1/users
+HTTP 401
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+header "WWW-Authenticate" == "Bearer"
+jsonpath "$.status" == 401
+
+# op: createUser
+POST {{base_url}}/api/v1/users
+Content-Type: application/json
+{}
+HTTP 401
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+header "WWW-Authenticate" == "Bearer"
+jsonpath "$.status" == 401
+
+# op: getUser
+GET {{base_url}}/api/v1/users/{{newUuid}}
+HTTP 401
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+header "WWW-Authenticate" == "Bearer"
+jsonpath "$.status" == 401
+
+# op: updateUser
+PATCH {{base_url}}/api/v1/users/{{newUuid}}
+Content-Type: application/json
+{}
+HTTP 401
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+header "WWW-Authenticate" == "Bearer"
+jsonpath "$.status" == 401
+
+# op: deleteUser
+DELETE {{base_url}}/api/v1/users/{{newUuid}}
+HTTP 401
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+header "WWW-Authenticate" == "Bearer"
+jsonpath "$.status" == 401
+
+# op: getCurrentUser
+GET {{base_url}}/api/v1/users/me
+HTTP 401
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+header "WWW-Authenticate" == "Bearer"
+jsonpath "$.status" == 401
+
+# op: updateCurrentUser
+PATCH {{base_url}}/api/v1/users/me
+Content-Type: application/json
+{}
+HTTP 401
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+header "WWW-Authenticate" == "Bearer"
+jsonpath "$.status" == 401
+
+# op: listCategories
+GET {{base_url}}/api/v1/categories
+HTTP 401
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+header "WWW-Authenticate" == "Bearer"
+jsonpath "$.status" == 401
+
+# op: createCategory
+POST {{base_url}}/api/v1/categories
+Content-Type: application/json
+{}
+HTTP 401
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+header "WWW-Authenticate" == "Bearer"
+jsonpath "$.status" == 401
+
+# op: getCategory
+GET {{base_url}}/api/v1/categories/{{newUuid}}
+HTTP 401
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+header "WWW-Authenticate" == "Bearer"
+jsonpath "$.status" == 401
+
+# op: updateCategory
+PATCH {{base_url}}/api/v1/categories/{{newUuid}}
+Content-Type: application/json
+{}
+HTTP 401
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+header "WWW-Authenticate" == "Bearer"
+jsonpath "$.status" == 401
+
+# op: deleteCategory
+DELETE {{base_url}}/api/v1/categories/{{newUuid}}
+HTTP 401
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+header "WWW-Authenticate" == "Bearer"
+jsonpath "$.status" == 401
+
+# op: listProducts
+GET {{base_url}}/api/v1/products
+HTTP 401
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+header "WWW-Authenticate" == "Bearer"
+jsonpath "$.status" == 401
+
+# op: createProduct
+POST {{base_url}}/api/v1/products
+Content-Type: application/json
+{}
+HTTP 401
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+header "WWW-Authenticate" == "Bearer"
+jsonpath "$.status" == 401
+
+# op: getProduct
+GET {{base_url}}/api/v1/products/{{newUuid}}
+HTTP 401
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+header "WWW-Authenticate" == "Bearer"
+jsonpath "$.status" == 401
+
+# op: updateProduct
+PATCH {{base_url}}/api/v1/products/{{newUuid}}
+Content-Type: application/json
+{}
+HTTP 401
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+header "WWW-Authenticate" == "Bearer"
+jsonpath "$.status" == 401
+
+# op: deleteProduct
+DELETE {{base_url}}/api/v1/products/{{newUuid}}
+HTTP 401
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+header "WWW-Authenticate" == "Bearer"
+jsonpath "$.status" == 401
+
+# op: createProductExport
+POST {{base_url}}/api/v1/products/exports
+Content-Type: application/json
+{}
+HTTP 401
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+header "WWW-Authenticate" == "Bearer"
+jsonpath "$.status" == 401
+
+# op: getJob
+GET {{base_url}}/api/v1/jobs/{{newUuid}}
+HTTP 401
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+header "WWW-Authenticate" == "Bearer"
+jsonpath "$.status" == 401
+
+# op: getJobResult
+GET {{base_url}}/api/v1/jobs/{{newUuid}}/result
+HTTP 401
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+header "WWW-Authenticate" == "Bearer"
+jsonpath "$.status" == 401
+
+# op: listAuditEntries
+GET {{base_url}}/api/v1/audit-entries
+HTTP 401
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+header "WWW-Authenticate" == "Bearer"
+jsonpath "$.status" == 401
+
+# op: getAuditEntry
+GET {{base_url}}/api/v1/audit-entries/{{newUuid}}
+HTTP 401
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+header "WWW-Authenticate" == "Bearer"
+jsonpath "$.status" == 401

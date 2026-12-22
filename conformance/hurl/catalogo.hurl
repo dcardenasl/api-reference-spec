@@ -38,19 +38,6 @@ jsonpath "$.updated_at" matches /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/
 POST {{base_url}}/api/v1/categories
 Authorization: Bearer {{admin_token}}
 {
-  "name": "CAT-{{token}}"
-}
-HTTP 409
-[Asserts]
-header "Content-Type" contains "application/problem+json"
-jsonpath "$.type" exists
-jsonpath "$.title" exists
-jsonpath "$.status" == 409
-
-# op: createCategory
-POST {{base_url}}/api/v1/categories
-Authorization: Bearer {{admin_token}}
-{
   "description": "No name"
 }
 HTTP 422
@@ -120,6 +107,19 @@ HTTP 200
 jsonpath "$.id" == "{{category_id}}"
 jsonpath "$.name" == "cat-{{token}}-a"
 jsonpath "$.description" == null
+
+# op: createCategory
+POST {{base_url}}/api/v1/categories
+Authorization: Bearer {{admin_token}}
+{
+  "name": "CAT-{{token}}-A"
+}
+HTTP 409
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+jsonpath "$.type" exists
+jsonpath "$.title" exists
+jsonpath "$.status" == 409
 
 # op: updateCategory
 PATCH {{base_url}}/api/v1/categories/{{category_id}}

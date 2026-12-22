@@ -59,3 +59,20 @@ It prints `coverage: 26/26 operations have a scenario` and exits 0 when they mat
 without a scenario, each marker without an operation and each `operationId` that is duplicated in the contract, and exits 1.
 Several scenarios may carry the same marker; only the contract must keep each `operationId` unique. `--help` shows the usage; exit code 2 is a usage
 error.
+
+## Protected operations
+
+Every operation except `healthCheck`, `login` and `refreshToken` requires a bearer token. `hurl/auth.hurl` sends each of
+these 23 without a token and expects `401`, `Content-Type: application/problem+json` and `WWW-Authenticate: Bearer`,
+with one `# op:` marker per request:
+
+| Area | Operations |
+| --- | --- |
+| Auth | `logout` |
+| Users | `listUsers`, `createUser`, `getUser`, `updateUser`, `deleteUser`, `getCurrentUser`, `updateCurrentUser` |
+| Categories | `listCategories`, `createCategory`, `getCategory`, `updateCategory`, `deleteCategory` |
+| Products | `listProducts`, `createProduct`, `getProduct`, `updateProduct`, `deleteProduct`, `createProductExport` |
+| Jobs | `getJob`, `getJobResult` |
+| Audit | `listAuditEntries`, `getAuditEntry` |
+
+`sh conformance/acceptance/ars-13.sh c15` checks that each of them has such a block in `auth.hurl`.

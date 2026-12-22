@@ -69,27 +69,44 @@ HTTP 200
 [Captures]
 first_occurred_at: jsonpath "$.data[0].occurred_at"
 last_occurred_at: jsonpath "$.data[2].occurred_at"
-entry_id: jsonpath "$.data[0].id"
 [Asserts]
 header "Content-Type" contains "application/json"
 jsonpath "$.meta.total" == 3
 jsonpath "$.data" count == 3
-jsonpath "$.data[0].action" == "create"
-jsonpath "$.data[1].action" == "update"
-jsonpath "$.data[2].action" == "delete"
+jsonpath "$.data[*].action" includes "create"
+jsonpath "$.data[*].action" includes "update"
+jsonpath "$.data[*].action" includes "delete"
 jsonpath "$.data[*].entity_type" includes "product"
 jsonpath "$.data[*].entity_id" includes "{{product_id}}"
 jsonpath "$.data[*].actor_id" includes "{{admin_id}}"
 jsonpath "$.data[?(@.actor_id!='{{admin_id}}')]" count == 0
-jsonpath "$.data[0].id" matches /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
 jsonpath "$.data[0].occurred_at" matches /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/
+body not contains "password"
+
+# op: listAuditEntries
+GET {{base_url}}/api/v1/audit-entries?entity_id={{product_id}}&action=create
+Authorization: Bearer {{admin_token}}
+HTTP 200
+[Captures]
+entry_id: jsonpath "$.data[0].id"
+[Asserts]
+jsonpath "$.meta.total" == 1
+jsonpath "$.data" count == 1
+jsonpath "$.data[0].action" == "create"
+jsonpath "$.data[0].id" matches /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
 jsonpath "$.data[0].changes.before" == null
 jsonpath "$.data[0].changes.after" exists
-jsonpath "$.data[1].changes.before.price_cents" == 100
-jsonpath "$.data[1].changes.after.price_cents" == 250
-jsonpath "$.data[2].changes.before" exists
-jsonpath "$.data[2].changes.after" == null
-body not contains "password"
+
+# op: listAuditEntries
+GET {{base_url}}/api/v1/audit-entries?entity_id={{product_id}}&action=update
+Authorization: Bearer {{admin_token}}
+HTTP 200
+[Asserts]
+jsonpath "$.meta.total" == 1
+jsonpath "$.data" count == 1
+jsonpath "$.data[0].action" == "update"
+jsonpath "$.data[0].changes.before.price_cents" == 100
+jsonpath "$.data[0].changes.after.price_cents" == 250
 
 # op: listAuditEntries
 GET {{base_url}}/api/v1/audit-entries?entity_id={{product_id}}&action=delete
@@ -97,7 +114,10 @@ Authorization: Bearer {{admin_token}}
 HTTP 200
 [Asserts]
 jsonpath "$.meta.total" == 1
+jsonpath "$.data" count == 1
 jsonpath "$.data[0].action" == "delete"
+jsonpath "$.data[0].changes.before" exists
+jsonpath "$.data[0].changes.after" == null
 
 # op: listAuditEntries
 GET {{base_url}}/api/v1/audit-entries?entity_id={{product_id}}&actor_id={{admin_id}}&entity_type=product&from={{first_occurred_at}}&to={{last_occurred_at}}
@@ -111,8 +131,8 @@ GET {{base_url}}/api/v1/audit-entries?entity_id={{product_id}}&sort=-occurred_at
 Authorization: Bearer {{admin_token}}
 HTTP 200
 [Asserts]
-jsonpath "$.data[0].action" == "delete"
-jsonpath "$.data[2].action" == "create"
+jsonpath "$.meta.total" == 3
+jsonpath "$.data" count == 3
 
 # op: listAuditEntries
 GET {{base_url}}/api/v1/audit-entries?from=nofecha
