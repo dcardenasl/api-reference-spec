@@ -52,6 +52,19 @@ Authorization: Bearer {{admin_token}}
 }
 HTTP 201
 
+# op: createProduct
+POST {{base_url}}/api/v1/products
+Authorization: Bearer {{admin_token}}
+{
+  "sku": "E-{{token}}-3",
+  "name": "=1+1",
+  "description": "Formula-like name",
+  "price_cents": 100,
+  "category_id": "{{category_id}}",
+  "stock": 1
+}
+HTTP 201
+
 # op: createProductExport
 POST {{base_url}}/api/v1/products/exports
 Authorization: Bearer {{admin_token}}
@@ -101,6 +114,7 @@ body contains "E-{{token}}-1"
 body contains "E-{{token}}-2"
 body contains "\"Tenkeyless, brown switches\""
 body contains "\"Called \"\"quiet\"\" by users\""
+body contains "'=1+1"
 
 # op: createUser
 POST {{base_url}}/api/v1/users

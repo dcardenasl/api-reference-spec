@@ -115,6 +115,8 @@ else is reported as nonexistent to a `user`, so its existence is not revealed.
 3. A product must reference an existing category, both when it is created and when its category changes.
 4. A category that still has products cannot be deleted.
 5. An `admin` cannot demote, deactivate or delete their own account.
+5a. `updateUser` and `deleteUser` answer 409 rather than leave no last active admin, concurrent requests included:
+    two simultaneous requests must never both succeed if together they remove the last active admin.
 6. Only an active user whose password matches can sign in. A deactivated or deleted user cannot renew a session.
 7. Refresh tokens are opaque, single use, stored only as hashes, and renewed as a new pair on every use. Presenting a
    token that was already used revokes every token of the same family.
@@ -159,7 +161,8 @@ processed in the background, by a queue or a worker at the discretion of the imp
 - The creator of a job and any `admin` can read it. Nobody else can.
 
 The result is CSV following RFC 4180: CRLF line endings, UTF-8 without a byte order mark, and fields containing
-commas, quotes or line breaks wrapped in double quotes with embedded quotes doubled. The first row is exactly:
+commas, quotes or line breaks wrapped in double quotes with embedded quotes doubled. In text columns, a value starting with `=`, `+`, `-`, `@`, a tab or a carriage return
+gets a leading single quote (`'`) so spreadsheets do not run it as a formula. The first row is exactly:
 
 ```text
 id,sku,name,description,price_cents,category_id,stock,active,created_at,updated_at
