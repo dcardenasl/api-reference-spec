@@ -20,6 +20,8 @@ completaron lo pendiente.
 
 ### v0.1.1: correcciones de la suite
 
+- [ ] **ARS-16: Último admin y fórmulas en el CSV.** Archivos: `openapi/`, `docs/`, `conformance/hurl/exportacion.hurl`, `CHANGELOG.md`. Aceptación: (1) Contract, domain doc and annex A say updateUser and deleteUser answer 409 rather than leave no last active admin, concurrent requests included. Pruebas: `sh conformance/acceptance/ars-16.sh c1`. (2) They also say that in CSV text columns a value starting with = + - @ tab or CR gets a leading single quote (comilla simple). Pruebas: `sh conformance/acceptance/ars-16.sh c2`. (3) exportacion.hurl creates a product named =1+1 and asserts the CSV has '=1+1; CHANGELOG notes both rules under Unreleased, mentioning formula. Pruebas: `sh conformance/acceptance/ars-16.sh c3`. → `feat(contract): keep one active admin and neutralize csv formulas [ARS-16]`
+
 
 ## Versiones planificadas
 
