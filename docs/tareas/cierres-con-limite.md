@@ -7,3 +7,7 @@ Cierre con límite: ARS-1 failed QA twice because its test only grepped two word
 ## ARS-1-S
 
 Cierre con límite: ARS-1-S had malformed tests and nothing to change; David ordered it fixed on 2026-12-21. The successor adds a durable check script, a real deliverable.. La aceptación sigue pendiente.
+
+## ARS-13
+
+Cierre con límite: QA could not verify C15 coverage because the criterion did not name the 23 operations; David approved the successor. La aceptación sigue pendiente.
