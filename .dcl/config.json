@@ -17,5 +17,8 @@
   },
   "changelog": "CHANGELOG.md",
   "readme_latest": false,
-  "kit_version": "0.4"
+  "kit_version": "0.4",
+  "verificacion_con_red": [
+    "npx --yes @stoplight/spectral-cli@6 lint --fail-severity warn openapi/openapi.yaml"
+  ]
 }
