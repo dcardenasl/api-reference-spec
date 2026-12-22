@@ -54,6 +54,16 @@ paths:
     $ref: './catalog.yaml#/paths/~1api~1v1~1products'
   /api/v1/products/{id}:
     $ref: './catalog.yaml#/paths/~1api~1v1~1products~1{id}'
+  /api/v1/products/exports:
+    $ref: './jobs.yaml#/paths/~1api~1v1~1products~1exports'
+  /api/v1/jobs/{id}:
+    $ref: './jobs.yaml#/paths/~1api~1v1~1jobs~1{id}'
+  /api/v1/jobs/{id}/result:
+    $ref: './jobs.yaml#/paths/~1api~1v1~1jobs~1{id}~1result'
+  /api/v1/audit-entries:
+    $ref: './audit.yaml#/paths/~1api~1v1~1audit-entries'
+  /api/v1/audit-entries/{id}:
+    $ref: './audit.yaml#/paths/~1api~1v1~1audit-entries~1{id}'
 components:
   securitySchemes:
     bearerAuth:
