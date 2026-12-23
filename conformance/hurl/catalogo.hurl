@@ -48,6 +48,28 @@ jsonpath "$.title" exists
 jsonpath "$.status" == 422
 jsonpath "$.errors[?(@.field=='name')].code" == "required"
 
+# A text value with U+0000 cannot be stored: it is a validation failure, never a server error.
+# op: createCategory
+POST {{base_url}}/api/v1/categories
+Authorization: Bearer {{admin_token}}
+{
+  "name": "cat-\u0000-nul"
+}
+HTTP 422
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+jsonpath "$.type" == "urn:api-reference:problem:validation-error"
+jsonpath "$.errors[?(@.field=='name')].code" == "invalid_format"
+
+# op: listCategories
+GET {{base_url}}/api/v1/categories?q=a%00b
+Authorization: Bearer {{admin_token}}
+HTTP 422
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+jsonpath "$.type" == "urn:api-reference:problem:validation-error"
+jsonpath "$.errors[?(@.field=='q')].code" == "invalid_format"
+
 # op: createCategory
 POST {{base_url}}/api/v1/categories
 Authorization: Bearer {{admin_token}}

@@ -8,6 +8,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versio
 ### Changed
 - `updateUser` and `deleteUser` answer 409 rather than leave no last active admin, concurrent requests included.
 - CSV export: in text columns a value starting with `=`, `+`, `-`, `@`, tab or CR gets a leading single quote, so spreadsheets do not run it as a formula.
+- A text value with U+0000, in a stored body field or in `q`, answers 422 `invalid_format`.
 
 ### Fixed
 - Conformance suite: assertions on filtered `errors` paths now compare the single scalar match Hurl returns (`==`, `exists`, `not exists`) instead of list operators (`includes`, `count`).

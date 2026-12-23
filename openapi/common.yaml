@@ -180,7 +180,9 @@ components:
     ValidationProblem:
       type: object
       additionalProperties: false
-      description: Problem Details document for a 422 response, with one entry per invalid field.
+      description: >-
+        Problem Details document for a 422 response, with one entry per invalid field. A text value that holds U+0000, in
+        a stored body field or in `q`, is `invalid_format` on that field.
       required: [type, title, status, errors]
       properties:
         type:
