@@ -10,16 +10,16 @@ itself. The goal is to build the same API in several frameworks and compare them
 
 ## Reference implementations
 
-| Framework | Status |
-| --- | --- |
-| Spring Boot | planned |
-| NestJS | planned |
-| Laravel | planned |
+| Framework | Repository | Status |
+| --- | --- | --- |
+| Spring Boot | [api-reference-springboot](https://github.com/dcardenasl/api-reference-springboot) | v0.1.0, passes the conformance suite |
+| NestJS | [api-reference-nestjs](https://github.com/dcardenasl/api-reference-nestjs) | v0.1.0, passes the conformance suite |
+| Laravel | [api-reference-laravel](https://github.com/dcardenasl/api-reference-laravel) | v0.1.0, passes the conformance suite |
 
 ## Validating the contract and running the suite
 
 - `sh conformance/lint.sh`: lints the contract with Spectral (needs `npx`).
-- `sh conformance/run.sh <base-url>`: lints the contract and runs the Hurl scenarios against a running API. It needs
+- `sh conformance/run.sh http://localhost:8080`: lints the contract and runs the Hurl scenarios against a running API. It needs
   `ADMIN_EMAIL` and `ADMIN_PASSWORD` in the environment; `sh conformance/run.sh --lint` only lints.
 - `sh conformance/coverage.sh`: checks that every operation of the contract has a scenario and every scenario marker
   names an operation (26/26). See [conformance/README.md](conformance/README.md).
@@ -35,9 +35,9 @@ itself. The goal is to build the same API in several frameworks and compare them
 
 ## Status
 
-The contract and the suite are written and their structure is checked by scripts that need no running API. The suite
-has not yet been run against any implementation, so it is not known whether the scenarios behave correctly against a
-real server. No reference implementation exists yet; all three are planned.
+The contract and the suite are written, and their structure is checked by scripts that need no running API. Each
+reference implementation runs the suite against its own API; the results are in the verification document of each
+repository.
 
 ## License
 

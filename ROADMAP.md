@@ -5,21 +5,23 @@ Este documento decide el orden y el alcance de las versiones. Lo gobierna el
 
 | | |
 |---|---|
-| Última revisión | 2026-12-21 |
-| Última versión publicada | ninguna |
-| Próxima entrega | v0.1 |
+| Última revisión | 2026-12-26 |
+| Última versión publicada | v0.1.0 (2026-12-26) |
+| Próxima entrega | Por decidir (David) |
 
 ## Secuencia acordada
 
 | Versión | Entrega | Estado | Depende de |
 |---|---|---|---|
-| v0.1 | Especificación y suite de conformidad | Planificada | Nada |
+| v0.1 | Especificación y suite de conformidad | Publicada v0.1.0 | Nada |
 
 Estados permitidos: `Planificada` y `Publicada vX.Y.Z`. Los estados intermedios se leen en `TASKS.md`.
 
 ## Última entrega publicada
 
-Aún no hay entregas publicadas.
+**v0.1.0 (2026-12-26):** contrato OpenAPI 3.1 con 26 operaciones, dominio, suite de conformidad en Hurl con su script
+de entrada y comprobación de cobertura, reglas Spectral y dos ADR aceptados. Detalle en [CHANGELOG.md](CHANGELOG.md),
+[ARCHIVES.md](ARCHIVES.md) y [la verificación](docs/verification/v0.1.md).
 
 ## Reserva de futuras funcionalidades
 
@@ -31,6 +33,16 @@ Ideas sin versión ni compromiso. Una línea y el motivo.
 
 Se añade una entrada por decisión, la más reciente arriba. No se borran las anteriores.
 Usa la plantilla `entrada-registro.md`.
+
+### 2026-12-26: Publicación de v0.1.0
+
+- **Decisión:** David aprueba publicar la especificación como repositorio público de `dcardenasl` con la etiqueta
+  `v0.1.0`. El commit de release, el PR de `dev` a `main`, el merge y el tag se ejecutan uno a uno, con su aprobación.
+- **Por qué ahora:** las tres referencias (Spring Boot, NestJS y Laravel) ya pasan la suite en sus versiones v0.1.
+- **Fuera de alcance:** cualquier cambio de contrato o de suite después de v0.1.0.
+- **Renumeración:** ninguna.
+- **Entrevista:** sin entrevista nueva. Abiertos: gates `V01-SUITE-REAL`, `V01-ANEXO-ACLARAR`, `V01-COBERTURA` y
+  `V01-SCRIPTS`, y la próxima entrega, por decidir.
 
 ### 2026-12-21: Aprobación del plan de v0.1
 

@@ -5,23 +5,13 @@ Reglas en el [protocolo de trabajo](docs/protocols/protocolo-trabajo.md).
 
 ## Siguiente paso
 
-v0.1 verificada en `dev` ([informe](docs/verification/v0.1.md)). Falta que David decida la publicación.
+v0.1.0 cerrada en `dev` (CHANGELOG, ROADMAP, ARCHIVES y [verificación](docs/verification/v0.1.md)). Pendiente, cada
+paso con aprobación de David: commit `chore: release v0.1.0` como último de `dev`, PR de `dev` a `main`, merge, tag
+`v0.1.0` sobre `main` y comprobación de `release.yml`. Después, David decide la próxima entrega.
 
 ## Cola activa
 
-v0.1 en `dev`, sin publicar. ARS-1, ARS-1-S y ARS-13 quedaron cerradas con límite; sus sucesoras (ARS-1-V y ARS-13-S)
-completaron lo pendiente.
-
-### v0.1: especificación y suite de conformidad
-
-- [~] **ARS-1: Documento de dominio.** Plan: [v0.1](docs/plan/2026-12-21-v0.1-implementacion.md). Depende de: nada. Archivos: `docs/dominio.md`. Aceptación: (1) el documento define entidades, campos, reglas y los roles admin y user. Pruebas: `grep -q 'admin' docs/dominio.md && grep -q 'audit' docs/dominio.md`. → `docs(domain): define entities rules and roles [ARS-1]`
-- [~] **ARS-1-S: Sucesora de ARS-1.** Carril S. Aprobada por David; parte del último commit de ARS-1 y completa lo que quedó pendiente. Archivos: `docs/dominio.md`. Aceptación: (1) docs/dominio.md defines the 7 sections, the 5 entities (User, Category, Product, AuditEntry, Job) as subsections, the admin and user permissions, price_cents and actor_id. Pruebas: `test "$(grep -c '^## ' docs/dominio.md)" = 7`, `for e in User Category Product AuditEntry Job; do grep -q "^### $e$" docs/dominio.md || exit 1; done`, `sed -n '/^## Roles and permissions/,/^## Business rules/p' docs/dominio.md | grep -q '`admin`'`, `sed -n '/^## Roles and permissions/,/^## Business rules/p' docs/dominio.md | grep -q '`user`'`, `grep -q 'price_cents' docs/dominio.md && grep -q 'actor_id' docs/dominio.md`. → `docs: complete the remaining criterion of ars-1 [ARS-1-S]`
-- [~] **ARS-13: Corregir escenarios de catálogo, auditoría y 401.** Plan: [v0.1](docs/plan/2026-12-21-v0.1-implementacion.md). Depende de: ARS-11-R. Archivos: `conformance/hurl/catalogo.hurl`, `conformance/hurl/auditoria.hurl`, `conformance/hurl/auth.hurl`. Aceptación: (1) every 409 in catalogo.hurl duplicates a category name or sku that the file really created. Pruebas: `sh conformance/acceptance/ars-13.sh c8`. (2) auditoria.hurl finds each audit entry with an action filter, never by list position, since timestamps can tie. Pruebas: `sh conformance/acceptance/ars-13.sh c10`. (3) auth.hurl gets a 401 with WWW-Authenticate and no token for each of the 23 protected operations, with op markers. Pruebas: `sh conformance/acceptance/ars-13.sh c15`. → `fix(conformance): correct duplicate audit order and 401 scenarios [ARS-13]`
-- [~] **ARS-18: CI de publicación y enlaces públicos.** Carril S. Archivos: `.github/`, `README.md`. Aceptación: (1) quality.yml runs on pull requests to main and by hand; release.yml runs on v* tags and by hand with a tag input, and creates the GitHub Release from the CHANGELOG. Pruebas: `python3 .dcl/dcl.py workflow-check`, `grep -q 'tag:' .github/workflows/release.yml`. (2) quality.yml runs the offline lint and coverage checks of the suite with Spectral. Pruebas: `grep -q 'coverage.sh' .github/workflows/quality.yml`. → `ci: add quality and release workflows [ARS-18]`
-
-### v0.1.1: correcciones de la suite
-
-
+Vacía. La cola de v0.1 está archivada en [ARCHIVES.md](ARCHIVES.md).
 
 ## Versiones planificadas
 
@@ -42,8 +32,9 @@ Plan: docs/plan/<fecha>-v0.1-implementacion.md · ADR: docs/adr/0001-<tema>.md �
 Verificaciones que no se pudieron ejecutar. Se cierran solo con evidencia escrita.
 Revisión en cada release con `dcl gate-report`.
 
-- [ ] **V01-SUITE-REAL: Ejecutar la suite contra una implementación.** **Pendiente, sin evidencia:** no existe ninguna API.
-  Se cierra cuando la primera referencia (v0.2) pase `sh conformance/run.sh <BASE_URL>` con código 0 y la salida adjunta.
+- [ ] **V01-SUITE-REAL: Ejecutar la suite contra una implementación.** **Pendiente, sin evidencia:** las tres referencias
+  ejecutan la suite en sus repositorios, pero esta spec no tiene aún la salida adjunta.
+  Se cierra cuando una referencia pase `sh conformance/run.sh <BASE_URL>` con código 0 y la salida se adjunte en `docs/verification/`.
   Tipo: verificacion. Dueño: DCL. Abierto: v0.1.
 - [ ] **V01-ANEXO-ACLARAR: Puntos que el Anexo A no fija.** **Pendiente, sin evidencia:** ruta de health, refresh
   desconocido, email mal formado en login, máximo de `q` y `WWW-Authenticate` comparado de forma exacta. Se cierra con
