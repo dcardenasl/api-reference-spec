@@ -11,3 +11,7 @@ Cierre con límite: ARS-1-S had malformed tests and nothing to change; David ord
 ## ARS-13
 
 Cierre con límite: QA could not verify C15 coverage because the criterion did not name the 23 operations; David approved the successor. La aceptación sigue pendiente.
+
+## ARS-18
+
+Cierre con límite: Las pruebas de la fila no demostraban los criterios; la rama trae un script que si los comprueba. La aceptación sigue pendiente.
