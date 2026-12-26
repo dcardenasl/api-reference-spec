@@ -1,0 +1,30 @@
+name: quality
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Lint the contract with Spectral
+        run: sh conformance/lint.sh
+      - name: Check scenario coverage of the contract
+        run: sh conformance/coverage.sh
+      - name: Check the workflow files
+        run: sh .github/scripts/check-workflows.sh

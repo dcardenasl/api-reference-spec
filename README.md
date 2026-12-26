@@ -24,6 +24,15 @@ itself. The goal is to build the same API in several frameworks and compare them
 - `sh conformance/coverage.sh`: checks that every operation of the contract has a scenario and every scenario marker
   names an operation (26/26). See [conformance/README.md](conformance/README.md).
 
+## Continuous integration and releases
+
+- [quality.yml](.github/workflows/quality.yml) runs on pull requests to `main` and by hand: it lints the contract with
+  Spectral and runs the coverage check. It needs no running API.
+- [release.yml](.github/workflows/release.yml) runs on `v*` tags and by hand with a `tag` input: it repeats those checks
+  and creates the GitHub Release with the notes of that version from [CHANGELOG.md](CHANGELOG.md).
+- `sh .github/scripts/check-workflows.sh`: checks offline the triggers, the `tag` input, the Spectral lint and coverage steps
+  and the CHANGELOG extraction of the two workflows.
+
 ## Status
 
 The contract and the suite are written and their structure is checked by scripts that need no running API. The suite
