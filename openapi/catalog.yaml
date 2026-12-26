@@ -42,7 +42,8 @@ paths:
       operationId: createCategory
       summary: Create a category
       description: >-
-        Creates a category. The name must be unique ignoring case, otherwise 409. The response carries `Location`
+        Creates a category. The name is measured and stored after trimming whitespace; a blank name is a 422. The
+        trimmed name must be unique ignoring case, otherwise 409. The response carries `Location`
         with `/api/v1/categories/{id}`.
       tags: [Categories]
       requestBody:
@@ -95,7 +96,8 @@ paths:
       operationId: updateCategory
       summary: Update a category
       description: >-
-        Updates name and description. The name must stay unique ignoring case (409). An empty object is a 422 on
+        Updates name and description. The name is measured and stored after trimming whitespace; a blank name is a
+        422. The trimmed name must stay unique ignoring case (409). An empty object is a 422 on
         `body`.
       tags: [Categories]
       requestBody:
@@ -205,7 +207,8 @@ paths:
       operationId: createProduct
       summary: Create a product
       description: >-
-        Creates a product. The sku must be unique ignoring case, otherwise 409; an unknown `category_id` is a 422
+        Creates a product. The name is measured and stored after trimming whitespace; a blank name is a 422. The sku
+        must be unique ignoring case, otherwise 409; an unknown `category_id` is a 422
         with code `unknown_reference`. The response carries `Location` with `/api/v1/products/{id}`.
       tags: [Products]
       requestBody:
@@ -258,7 +261,8 @@ paths:
       operationId: updateProduct
       summary: Update a product
       description: >-
-        Updates any input field of a product; `id`, `created_at` and `updated_at` cannot be changed. The sku must
+        Updates any input field of a product; `id`, `created_at` and `updated_at` cannot be changed. The name is
+        measured and stored after trimming whitespace; a blank name is a 422. The sku must
         stay unique ignoring case (409). An empty object is a 422 on `body`.
       tags: [Products]
       requestBody:
@@ -310,7 +314,7 @@ components:
           type: string
           minLength: 1
           maxLength: 80
-          description: Unique ignoring case.
+          description: 1 to 80 characters after trimming whitespace, stored trimmed. Unique ignoring case.
           examples:
             - Keyboards
         description:
@@ -339,7 +343,7 @@ components:
           type: string
           minLength: 1
           maxLength: 80
-          description: Unique ignoring case.
+          description: 1 to 80 characters after trimming whitespace, stored trimmed. Unique ignoring case.
           examples:
             - Keyboards
         description:
@@ -361,7 +365,7 @@ components:
           type: string
           minLength: 1
           maxLength: 80
-          description: New name, unique ignoring case.
+          description: New name, 1 to 80 characters after trimming whitespace, stored trimmed. Unique ignoring case.
           examples:
             - Input devices
         description:
@@ -425,7 +429,7 @@ components:
           type: string
           minLength: 1
           maxLength: 120
-          description: Product name.
+          description: 1 to 120 characters after trimming whitespace, stored trimmed.
           examples:
             - Mechanical keyboard
         description:
@@ -485,7 +489,7 @@ components:
           type: string
           minLength: 1
           maxLength: 120
-          description: Product name.
+          description: 1 to 120 characters after trimming whitespace, stored trimmed.
           examples:
             - Mechanical keyboard
         description:
@@ -538,7 +542,7 @@ components:
           type: string
           minLength: 1
           maxLength: 120
-          description: New name.
+          description: New name, 1 to 120 characters after trimming whitespace, stored trimmed.
           examples:
             - Mechanical keyboard v2
         description:

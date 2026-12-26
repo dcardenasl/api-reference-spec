@@ -208,6 +208,171 @@ jsonpath "$.data" count == 1
 jsonpath "$.data[0].name" == "cat-{{token}}-a"
 jsonpath "$.links.next" != null
 
+# Names are measured and stored after trimming whitespace.
+# op: createCategory
+POST {{base_url}}/api/v1/categories
+Authorization: Bearer {{admin_token}}
+{
+  "name": "  trim-{{newUuid}}  "
+}
+HTTP 201
+[Captures]
+trim_category_id: jsonpath "$.id"
+trim_category_name: jsonpath "$.name"
+[Asserts]
+jsonpath "$.name" matches /^trim-[0-9a-f-]{36}$/
+
+# op: createCategory
+POST {{base_url}}/api/v1/categories
+Authorization: Bearer {{admin_token}}
+{
+  "name": "  {{trim_category_name}}  "
+}
+HTTP 409
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+jsonpath "$.status" == 409
+
+# op: updateCategory
+PATCH {{base_url}}/api/v1/categories/{{trim_category_id}}
+Authorization: Bearer {{admin_token}}
+{
+  "name": "  {{trim_category_name}}-u  "
+}
+HTTP 200
+[Asserts]
+jsonpath "$.name" == "{{trim_category_name}}-u"
+
+# op: createCategory
+POST {{base_url}}/api/v1/categories
+Authorization: Bearer {{admin_token}}
+{
+  "name": "   "
+}
+HTTP 422
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+jsonpath "$.type" == "urn:api-reference:problem:validation-error"
+jsonpath "$.status" == 422
+jsonpath "$.errors[?(@.field=='name')].code" exists
+
+# op: updateCategory
+PATCH {{base_url}}/api/v1/categories/{{trim_category_id}}
+Authorization: Bearer {{admin_token}}
+{
+  "name": " \t "
+}
+HTTP 422
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+jsonpath "$.type" == "urn:api-reference:problem:validation-error"
+jsonpath "$.errors[?(@.field=='name')].code" exists
+
+# op: createCategory
+POST {{base_url}}/api/v1/categories
+Authorization: Bearer {{admin_token}}
+{
+  "name": "  {{newUuid}}bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb  "
+}
+HTTP 201
+[Captures]
+trim_max_category_id: jsonpath "$.id"
+[Asserts]
+jsonpath "$.name" matches /^[0-9a-f-]{36}b{44}$/
+
+# op: createProduct
+POST {{base_url}}/api/v1/products
+Authorization: Bearer {{admin_token}}
+{
+  "sku": "T-{{newUuid}}",
+  "name": "  Trimmed product  ",
+  "price_cents": 100,
+  "category_id": "{{trim_category_id}}"
+}
+HTTP 201
+[Captures]
+trim_product_id: jsonpath "$.id"
+[Asserts]
+jsonpath "$.name" == "Trimmed product"
+
+# op: updateProduct
+PATCH {{base_url}}/api/v1/products/{{trim_product_id}}
+Authorization: Bearer {{admin_token}}
+{
+  "name": "  Trimmed product v2  "
+}
+HTTP 200
+[Asserts]
+jsonpath "$.name" == "Trimmed product v2"
+
+# op: getProduct
+GET {{base_url}}/api/v1/products/{{trim_product_id}}
+Authorization: Bearer {{admin_token}}
+HTTP 200
+[Asserts]
+jsonpath "$.name" == "Trimmed product v2"
+
+# op: createProduct
+POST {{base_url}}/api/v1/products
+Authorization: Bearer {{admin_token}}
+{
+  "sku": "T-{{newUuid}}",
+  "name": "   ",
+  "price_cents": 100,
+  "category_id": "{{trim_category_id}}"
+}
+HTTP 422
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+jsonpath "$.type" == "urn:api-reference:problem:validation-error"
+jsonpath "$.errors[?(@.field=='name')].code" exists
+
+# op: updateProduct
+PATCH {{base_url}}/api/v1/products/{{trim_product_id}}
+Authorization: Bearer {{admin_token}}
+{
+  "name": "   "
+}
+HTTP 422
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+jsonpath "$.errors[?(@.field=='name')].code" exists
+
+# op: createProduct
+POST {{base_url}}/api/v1/products
+Authorization: Bearer {{admin_token}}
+{
+  "sku": "T-{{newUuid}}",
+  "name": "  {{newUuid}}pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp  ",
+  "price_cents": 100,
+  "category_id": "{{trim_category_id}}"
+}
+HTTP 201
+[Captures]
+trim_max_product_id: jsonpath "$.id"
+[Asserts]
+jsonpath "$.name" matches /^[0-9a-f-]{36}p{84}$/
+
+# op: deleteProduct
+DELETE {{base_url}}/api/v1/products/{{trim_product_id}}
+Authorization: Bearer {{admin_token}}
+HTTP 204
+
+# op: deleteProduct
+DELETE {{base_url}}/api/v1/products/{{trim_max_product_id}}
+Authorization: Bearer {{admin_token}}
+HTTP 204
+
+# op: deleteCategory
+DELETE {{base_url}}/api/v1/categories/{{trim_category_id}}
+Authorization: Bearer {{admin_token}}
+HTTP 204
+
+# op: deleteCategory
+DELETE {{base_url}}/api/v1/categories/{{trim_max_category_id}}
+Authorization: Bearer {{admin_token}}
+HTTP 204
+
 # op: listCategories
 GET {{base_url}}/api/v1/categories?per_page=0
 Authorization: Bearer {{admin_token}}

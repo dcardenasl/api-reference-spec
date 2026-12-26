@@ -6,6 +6,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versio
 ## [Unreleased]
 
 ### Changed
+- Category and product names are measured and stored after trimming whitespace: a blank name answers 422, a padded name at the maximum length is accepted, and a padded duplicate category name answers 409.
 - `updateUser` and `deleteUser` answer 409 rather than leave no last active admin, concurrent requests included.
 - CSV export: in text columns a value starting with `=`, `+`, `-`, `@`, tab or CR gets a leading single quote, so spreadsheets do not run it as a formula.
 - A text value with U+0000, in a stored body field or in `q`, answers 422 `invalid_format`.

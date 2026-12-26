@@ -37,7 +37,7 @@ A grouping for products.
 | Field | Type | Rules |
 |---|---|---|
 | `id` | UUID | Assigned by the system. |
-| `name` | string | Required. 1 to 80 characters. Unique ignoring case. |
+| `name` | string | Required. 1 to 80 characters after trimming whitespace; stored trimmed. Unique ignoring case, compared after trimming. |
 | `description` | string or null | Optional. Null or up to 500 characters. |
 | `created_at` | timestamp | Assigned by the system. Never changes. |
 | `updated_at` | timestamp | Changes on every successful update. |
@@ -50,7 +50,7 @@ An item of the catalog. Every product belongs to exactly one category.
 |---|---|---|
 | `id` | UUID | Assigned by the system. |
 | `sku` | string | Required. 3 to 40 characters matching `^[A-Za-z0-9._-]+$`. Unique ignoring case. |
-| `name` | string | Required. 1 to 120 characters. |
+| `name` | string | Required. 1 to 120 characters after trimming whitespace; stored trimmed. |
 | `description` | string or null | Optional. Null or up to 2000 characters. |
 | `price_cents` | integer | Required. Whole number from 0 to 100000000. Decimals and strings are not accepted. |
 | `category_id` | UUID | Required. Must reference an existing category. |
@@ -110,13 +110,15 @@ else is reported as nonexistent to a `user`, so its existence is not revealed.
 ## Business rules
 
 1. Emails, category names and product SKUs are unique ignoring case. Creating or renaming a resource to a value that
-   is already taken is a conflict.
+   is already taken is a conflict. Category names are compared after trimming.
 2. Emails are stored in lowercase and compared ignoring case when signing in.
 3. A product must reference an existing category, both when it is created and when its category changes.
 4. A category that still has products cannot be deleted.
 5. An `admin` cannot demote, deactivate or delete their own account.
 5a. `updateUser` and `deleteUser` answer 409 rather than leave no last active admin, concurrent requests included:
     two simultaneous requests must never both succeed if together they remove the last active admin.
+5b. Category and product names are measured and stored after trimming whitespace: a blank name is a 422, and a name
+    at the maximum length plus surrounding whitespace is accepted and stored trimmed.
 6. Only an active user whose password matches can sign in. A deactivated or deleted user cannot renew a session.
 7. Refresh tokens are opaque, single use, stored only as hashes, and renewed as a new pair on every use. Presenting a
    token that was already used revokes every token of the same family.
