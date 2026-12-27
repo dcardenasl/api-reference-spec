@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted, 2026-12-27
+Accepted, 2026-12-27. Amended the same day: how the connection pool rule applies to each implementation.
 
 ## Context
 
@@ -13,7 +13,10 @@ different conditions, or without their conditions, mislead readers and cannot be
 
 - Each implementation runs from its own production image, at a published tag, on the same Docker host.
 - Same limits for every run: 2 CPUs and 1 GB for the API (worker included), 1 CPU and 1 GB for PostgreSQL 19, 1 CPU
-  for the k6 load generator. The database connection pool size is the same.
+  for the k6 load generator. Spring Boot and NestJS get the same database connection pool size, through
+  `DB_POOL_SIZE` (Spring Boot through its Hikari variable). Laravel on FrankenPHP in classic mode has no connection
+  pool: each request opens its own connection, and the pool value recorded in a Laravel result does not apply to it.
+  The report states this difference.
 - Each framework uses its documented production setup, with no tuning aimed at the benchmark. Laravel runs on
   FrankenPHP in classic mode (no Octane), and the report says so.
 - The database is recreated and seeded through the API before each scenario.
