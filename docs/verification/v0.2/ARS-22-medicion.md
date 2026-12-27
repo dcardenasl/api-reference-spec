@@ -1,6 +1,6 @@
 # ARS-22: medición de las tres referencias
 
-Fecha: 2026-12-27. Método: ADR 0003. Arnés en el commit `2c4d6b5`. Medición ejecutada en la sesión, porque el
+Fecha: 2026-12-27. Método: ADR 0003. Escenarios medidos con el arnés del commit `2c4d6b5`; extras, con `38f1df0`. Medición ejecutada en la sesión, porque el
 sandbox del runner no accede a Docker; David pidió empezarla.
 
 ## Qué se midió
@@ -57,8 +57,8 @@ bajo el listado a 40 peticiones por segundo, una carga que las tres soportan.
 | Exportar 1000 productos (s) | 0,83 (0,52 a 0,91) | 0,70 (0,12 a 0,77) | 3 (3 a 3) |
 
 Los extras se midieron dos veces, porque la primera no guardaba la dispersión de la memoria. El arranque en frío de la
-primera pasada dio 5,54, 1,74 y 1,04 s (commit `7e31a09`): la diferencia en NestJS y Laravel muestra que esa cifra
-depende del estado de la máquina y solo admite decir que Spring Boot arranca más lento que las otras dos.
+primera pasada dio 5,54, 1,74 y 1,04 s (commit `7e31a09`): la cifra de NestJS y Laravel varía entre pasadas, por una causa
+no comprobada, y solo admite decir que Spring Boot arranca más lento que las otras dos.
 
 ## Límites de la medición
 
