@@ -7,6 +7,7 @@ itself. The goal is to build the same API in several frameworks and compare them
 - `conformance/`: Hurl scenarios and scripts that lint the contract and check a running API.
 - `docs/dominio.md`: the domain (entities, roles, business rules, audit trail, asynchronous export).
 - `docs/implementar.md`: how to implement a reference and declare which spec version it passes.
+- [docs/comparison.md](docs/comparison.md): the three references compared by layer, with measurements and their limits.
 
 ## Reference implementations
 

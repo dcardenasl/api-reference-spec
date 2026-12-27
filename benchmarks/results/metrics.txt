@@ -1,0 +1,15 @@
+laravel.app_lines=2772
+laravel.direct_dependencies=2
+laravel.quality_gates=pint,phpstan,larastan
+laravel.test_count=197
+laravel.test_lines=3249
+nestjs.app_lines=3560
+nestjs.direct_dependencies=13
+nestjs.quality_gates=prettier,tsc
+nestjs.test_count=260
+nestjs.test_lines=5015
+springboot.app_lines=3554
+springboot.direct_dependencies=20
+springboot.quality_gates=spotless
+springboot.test_count=251
+springboot.test_lines=4374
