@@ -13,6 +13,10 @@ paso con aprobación de David: commit `chore: release v0.1.0` como último de `d
 
 Vacía. La cola de v0.1 está archivada en [ARCHIVES.md](ARCHIVES.md).
 
+### v0.2: comparativa de las tres referencias
+
+- [ ] **ARS-21: Métricas estáticas por script.** Carril S. Plan: docs/plan/2026-12-27-v0.2-implementacion.md. Archivos: `benchmarks/metrics.sh`, `conformance/acceptance/ars-21.sh`. Aceptación: (1) benchmarks/metrics.sh reads the three repositories from REPOS_DIR and writes application and test lines, test count, direct dependencies and quality gates; two runs give identical output. Pruebas: `sh conformance/acceptance/ars-21.sh`. → `feat(benchmarks): add static code metrics [ARS-21]`
+
 ## Versiones planificadas
 
 Las versiones aprobadas cuyo plan está listo pueden tener una cola preparada aquí. No es ejecutable hasta que David apruebe iniciar la versión y se cumplan sus dependencias.
