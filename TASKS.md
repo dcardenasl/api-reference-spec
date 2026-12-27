@@ -36,10 +36,6 @@ Plan: docs/plan/<fecha>-v0.1-implementacion.md · ADR: docs/adr/0001-<tema>.md �
 Verificaciones que no se pudieron ejecutar. Se cierran solo con evidencia escrita.
 Revisión en cada release con `dcl gate-report`.
 
-- [ ] **V01-ANEXO-ACLARAR: Puntos que el Anexo A no fija.** **Pendiente, sin evidencia:** ruta de health, refresh
-  desconocido, email mal formado en login, máximo de `q` y `WWW-Authenticate` comparado de forma exacta. Se cierra con
-  la decisión de David antes de v0.2.
-  Tipo: verificacion. Dueño: David. Abierto: v0.1.
 - [ ] **V01-COBERTURA: Reglas del Anexo A sin escenario.** **Pendiente, sin evidencia:** observaciones O-5 y O-6 del
   informe de v0.1. Se cierra con escenarios ejecutados contra v0.2 o con su paso a la Reserva por decisión de David.
   Tipo: verificacion. Dueño: DCL. Abierto: v0.1.
