@@ -183,7 +183,7 @@ GET {{base_url}}/api/v1/users
 HTTP 401
 [Asserts]
 header "Content-Type" contains "application/problem+json"
-header "WWW-Authenticate" exists
+header "WWW-Authenticate" == "Bearer"
 jsonpath "$.status" == 401
 
 # op: listUsers
@@ -410,7 +410,7 @@ GET {{base_url}}/api/v1/users/me
 HTTP 401
 [Asserts]
 header "Content-Type" contains "application/problem+json"
-header "WWW-Authenticate" exists
+header "WWW-Authenticate" == "Bearer"
 jsonpath "$.status" == 401
 
 # op: updateCurrentUser

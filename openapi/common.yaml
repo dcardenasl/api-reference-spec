@@ -37,7 +37,8 @@ components:
     QParam:
       name: q
       in: query
-      description: Case-insensitive substring search over the fields each resource lists. Empty is ignored.
+      description: Case-insensitive substring search over the fields each resource lists. Empty is ignored. At most 200
+        characters; 201 or more is a 422 with code `too_long`.
       required: false
       schema:
         type: string
@@ -60,7 +61,7 @@ components:
       description: Missing, invalid or expired credentials.
       headers:
         WWW-Authenticate:
-          description: Authentication challenge, always `Bearer`.
+          description: Authentication challenge, exactly `Bearer`.
           required: true
           schema:
             type: string
