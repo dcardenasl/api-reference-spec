@@ -1,0 +1,105 @@
+{
+  "app": "laravel",
+  "scenario": "create",
+  "mode": "rate",
+  "round": 2,
+  "order": "laravel springboot nestjs",
+  "sha": "16071bada4ff71a061c9c16ceaf0fcafea1df526",
+  "image": "ars/laravel:v0.2.0",
+  "image_id": "sha256:a54e8965552ad06a4ea5d3632db9a39db49878a7d8df1251f5537121496a3eee",
+  "spec_sha": "2c4d6b5df9bdf8aaf0b7a1f01a4aa17c57e6151c",
+  "finished_at": "2026-12-27T19:00:29Z",
+  "elapsed_seconds": 526,
+  "load": {
+    "rate_per_second": 35,
+    "virtual_users": 20,
+    "warmup_seconds": 20,
+    "duration_seconds": 60,
+    "runs": 5
+  },
+  "limits": {
+    "api_cpus": 2,
+    "api_memory": "1g",
+    "db_cpus": 1,
+    "db_memory": "1g",
+    "k6_cpus": 1,
+    "db_pool_size": 10
+  },
+  "versions": {
+    "postgres_image": "postgres:19",
+    "k6_image": "grafana/k6:latest",
+    "k6": "k6 v2.4.0 (commit/dd9395906d, go1.27.3, linux/arm64)",
+    "docker": "20.10.24"
+  },
+  "hardware": {
+    "os": "Darwin 25.3.0 arm64",
+    "cpu": "Apple M1 Pro",
+    "docker_cpus": 4,
+    "docker_memory_bytes": 8233017344
+  },
+  "metric": "p95_ms",
+  "runs": [
+    {
+      "run": 1,
+      "accepted": true,
+      "reason": null,
+      "requests": 2101,
+      "errors": 0,
+      "rps": 35.016666666666666,
+      "p50_ms": 17.595209,
+      "p95_ms": 22.426208,
+      "p99_ms": 29.483042
+    },
+    {
+      "run": 2,
+      "accepted": true,
+      "reason": null,
+      "requests": 2101,
+      "errors": 0,
+      "rps": 35.016666666666666,
+      "p50_ms": 17.003958,
+      "p95_ms": 20.386709,
+      "p99_ms": 24.844583
+    },
+    {
+      "run": 3,
+      "accepted": true,
+      "reason": null,
+      "requests": 2101,
+      "errors": 0,
+      "rps": 35.016666666666666,
+      "p50_ms": 17.449125,
+      "p95_ms": 21.997,
+      "p99_ms": 26.243333
+    },
+    {
+      "run": 4,
+      "accepted": true,
+      "reason": null,
+      "requests": 2101,
+      "errors": 0,
+      "rps": 35.016666666666666,
+      "p50_ms": 18.066083,
+      "p95_ms": 80.663875,
+      "p99_ms": 151.389792
+    },
+    {
+      "run": 5,
+      "accepted": true,
+      "reason": null,
+      "requests": 2101,
+      "errors": 0,
+      "rps": 35.016666666666666,
+      "p50_ms": 18.183625,
+      "p95_ms": 22.589291,
+      "p99_ms": 30.876125
+    }
+  ],
+  "accepted": 5,
+  "median": 22.426208,
+  "cv": 0.7829,
+  "min": 20.386709,
+  "max": 80.663875,
+  "status": "inconclusive",
+  "reason": "coefficient of variation 78.3% is above 15%"
+}

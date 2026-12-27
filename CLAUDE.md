@@ -28,3 +28,12 @@ Documentos de trabajo en español neutro (tú). Documentos públicos, README, CH
 ## Comandos
 
 
+
+## Pruebas en el sandbox del runner
+
+Las pruebas de aceptación corren con `sandbox-exec`: un proceso solo puede enviarse señales a sí mismo (`kill` a otro
+proceso, incluso a un hijo, responde «Operation not permitted»), `ps` no está disponible y no hay Docker.
+
+- Para limitar el tiempo de un comando, que se programe su propia alarma: `perl -e 'alarm shift; exec @ARGV' 3 CMD ARGS`
+  sale con 142 al vencer. Comprobado dentro del sandbox. No sirve un vigilante que mate a otro proceso.
+- Los procesos nietos siguen vivos tras la alarma: que no hereden la tubería que la prueba está leyendo.

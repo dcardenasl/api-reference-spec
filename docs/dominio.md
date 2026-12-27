@@ -38,7 +38,7 @@ A grouping for products.
 |---|---|---|
 | `id` | UUID | Assigned by the system. |
 | `name` | string | Required. 1 to 80 characters after trimming whitespace; stored trimmed. Unique ignoring case, compared after trimming. |
-| `description` | string or null | Optional. Null or up to 500 characters. |
+| `description` | string or null | Optional. Null or up to 500 characters. Never trimmed: stored as sent. |
 | `created_at` | timestamp | Assigned by the system. Never changes. |
 | `updated_at` | timestamp | Changes on every successful update. |
 
@@ -49,11 +49,11 @@ An item of the catalog. Every product belongs to exactly one category.
 | Field | Type | Rules |
 |---|---|---|
 | `id` | UUID | Assigned by the system. |
-| `sku` | string | Required. 3 to 40 characters matching `^[A-Za-z0-9._-]+$`. Unique ignoring case. |
+| `sku` | string | Required. 3 to 40 characters matching `^[A-Za-z0-9._-]+$`. Unique ignoring case. Never trimmed: surrounding whitespace is invalid. |
 | `name` | string | Required. 1 to 120 characters after trimming whitespace; stored trimmed. |
-| `description` | string or null | Optional. Null or up to 2000 characters. |
+| `description` | string or null | Optional. Null or up to 2000 characters. Never trimmed: stored as sent. |
 | `price_cents` | integer | Required. Whole number from 0 to 100000000. Decimals and strings are not accepted. |
-| `category_id` | UUID | Required. Must reference an existing category. |
+| `category_id` | UUID | Required on creation: absent, null or empty is `required`. A value that is not a UUID is `invalid_format`; a UUID of no category is `unknown_reference`. |
 | `stock` | integer | Optional. Zero or greater. Defaults to 0. |
 | `active` | boolean | Optional. Defaults to true. |
 | `created_at` | timestamp | Assigned by the system. Never changes. |
@@ -118,7 +118,8 @@ else is reported as nonexistent to a `user`, so its existence is not revealed.
 5a. `updateUser` and `deleteUser` answer 409 rather than leave no last active admin, concurrent requests included:
     two simultaneous requests must never both succeed if together they remove the last active admin.
 5b. Category and product names are measured and stored after trimming whitespace: a blank name is a 422, and a name
-    at the maximum length plus surrounding whitespace is accepted and stored trimmed.
+    at the maximum length plus surrounding whitespace is accepted and stored trimmed. Only names are trimmed: a
+    `description` is stored as sent and a `sku` with surrounding whitespace is `invalid_format`.
 6. Only an active user whose password matches can sign in. A deactivated or deleted user cannot renew a session.
 7. Refresh tokens are opaque, single use, stored only as hashes, and renewed as a new pair on every use. Presenting a
    token that was already used revokes every token of the same family.
@@ -135,6 +136,13 @@ else is reported as nonexistent to a `user`, so its existence is not revealed.
 15. Prices are whole numbers of cents, never decimals or strings.
 16. Listings are paginated, can be searched ignoring case and are ordered deterministically, with the identifier as the
     final tie-breaker.
+17. The search parameter `q` takes at most 200 characters: 200 is accepted, 201 or more is a 422 with code
+    `too_long` on the field `q`.
+18. A `category_id` in a request body that is not a UUID is `invalid_format`; a UUID that references no category is
+    `unknown_reference`; on creation an absent, null or empty value is `required`.
+19. A refresh token that is unknown is a 401, like a used or expired one. A login `email` that is not a valid email
+    address is a 422 with code `invalid_format`. Every 401 carries the header `WWW-Authenticate` with exactly the
+    value `Bearer`.
 
 ## Audit trail
 

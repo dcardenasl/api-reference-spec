@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: API Reference
-  version: 0.1.0
+  version: 0.2.0
   description: >-
     HTTP contract of the API Reference specification: a small product catalog with user accounts, an audit trail
     and asynchronous exports. Every implementation must honor this description.

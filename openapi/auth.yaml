@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: API Reference health and auth
-  version: 0.1.0
+  version: 0.2.0
   description: Health check and authentication operations.
   contact:
     name: API Reference
@@ -37,7 +37,7 @@ paths:
       description: >-
         Exchanges email and password for a token pair. Succeeds only for an existing, active user whose password
         matches; the email is compared ignoring case. An unknown email, a wrong password and an inactive user all
-        produce the same 401 body.
+        produce the same 401 body. An email that is not a valid address is a 422 with code `invalid_format`.
       tags: [Auth]
       security: []
       requestBody:
@@ -64,8 +64,8 @@ paths:
       operationId: refreshToken
       summary: Renew a session
       description: >-
-        Exchanges a refresh token for a new token pair and invalidates the presented token. A used, expired or
-        revoked token gives 401; presenting an already used token also revokes every token of its family. A
+        Exchanges a refresh token for a new token pair and invalidates the presented token. An unknown, used, expired or
+        revoked token gives 401 with `WWW-Authenticate: Bearer`; presenting an already used token also revokes every token of its family. A
         deactivated or deleted user cannot renew.
       tags: [Auth]
       security: []

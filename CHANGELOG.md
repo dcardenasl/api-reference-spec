@@ -5,6 +5,19 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versio
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-27
+
+### Added
+- Comparison of the Spring Boot, NestJS and Laravel references by layer, with measurements and their limits (`docs/comparison.md`), and the decision record of the benchmark method.
+- Benchmark harness with k6 (`benchmarks/`) and static metrics script, with the raw results.
+- Conformance scenarios for the rules listed under Changed.
+
+### Changed
+- Only names are trimmed: `description` is stored as sent and a `sku` with surrounding whitespace is `invalid_format`.
+- Body `category_id`: a value that is not a UUID is `invalid_format`, an unknown one is `unknown_reference`, and on creation an absent, null or empty value is `required`.
+- The search parameter `q` takes at most 200 characters; 201 or more answers 422 `too_long`.
+- An unknown refresh token answers 401, a malformed login email is `invalid_format`, and `WWW-Authenticate` is exactly `Bearer` on every 401.
+
 ## [0.1.0] - 2026-12-26
 
 ### Added

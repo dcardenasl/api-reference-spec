@@ -88,7 +88,7 @@ POST {{base_url}}/api/v1/categories
 HTTP 401
 [Asserts]
 header "Content-Type" contains "application/problem+json"
-header "WWW-Authenticate" exists
+header "WWW-Authenticate" == "Bearer"
 jsonpath "$.status" == 401
 
 # op: getCategory
@@ -535,6 +535,181 @@ jsonpath "$.errors[?(@.field=='sku')].code" == "required"
 jsonpath "$.errors[?(@.field=='price_cents')].code" == "required"
 jsonpath "$.errors[?(@.field=='category_id')].code" == "required"
 
+# Only names are trimmed: description is stored as sent and a sku with surrounding spaces is not a valid sku.
+# op: createProduct
+POST {{base_url}}/api/v1/products
+Authorization: Bearer {{admin_token}}
+{
+  "sku": "pad-{{newUuid}}",
+  "name": "  Padded name  ",
+  "description": "  padded description  ",
+  "price_cents": 100,
+  "category_id": "{{category_id}}"
+}
+HTTP 201
+[Captures]
+pad_product_id: jsonpath "$.id"
+[Asserts]
+jsonpath "$.name" == "Padded name"
+jsonpath "$.description" == "  padded description  "
+
+# op: updateProduct
+PATCH {{base_url}}/api/v1/products/{{pad_product_id}}
+Authorization: Bearer {{admin_token}}
+{
+  "description": "  second description  "
+}
+HTTP 200
+[Asserts]
+jsonpath "$.description" == "  second description  "
+
+# op: getProduct
+GET {{base_url}}/api/v1/products/{{pad_product_id}}
+Authorization: Bearer {{admin_token}}
+HTTP 200
+[Asserts]
+jsonpath "$.description" == "  second description  "
+
+# op: createProduct
+POST {{base_url}}/api/v1/products
+Authorization: Bearer {{admin_token}}
+{
+  "sku": " pad-{{token}} ",
+  "name": "Padded sku",
+  "price_cents": 100,
+  "category_id": "{{category_id}}"
+}
+HTTP 422
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+jsonpath "$.status" == 422
+jsonpath "$.errors[?(@.field=='sku')].code" == "invalid_format"
+
+# op: updateProduct
+PATCH {{base_url}}/api/v1/products/{{pad_product_id}}
+Authorization: Bearer {{admin_token}}
+{
+  "sku": " pad-{{token}} "
+}
+HTTP 422
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+jsonpath "$.errors[?(@.field=='sku')].code" == "invalid_format"
+
+# Body category_id: a value that is not a UUID is invalid_format, an unknown UUID is unknown_reference, and on
+# creation an absent, null or empty value is required.
+# op: createProduct
+POST {{base_url}}/api/v1/products
+Authorization: Bearer {{admin_token}}
+{
+  "sku": "cid-{{newUuid}}",
+  "name": "Bad category id",
+  "price_cents": 100,
+  "category_id": "not-a-uuid"
+}
+HTTP 422
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+jsonpath "$.errors[?(@.field=='category_id')].code" == "invalid_format"
+
+# op: createProduct
+POST {{base_url}}/api/v1/products
+Authorization: Bearer {{admin_token}}
+{
+  "sku": "cid-{{newUuid}}",
+  "name": "Null category id",
+  "price_cents": 100,
+  "category_id": null
+}
+HTTP 422
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+jsonpath "$.errors[?(@.field=='category_id')].code" == "required"
+
+# op: createProduct
+POST {{base_url}}/api/v1/products
+Authorization: Bearer {{admin_token}}
+{
+  "sku": "cid-{{newUuid}}",
+  "name": "Empty category id",
+  "price_cents": 100,
+  "category_id": ""
+}
+HTTP 422
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+jsonpath "$.errors[?(@.field=='category_id')].code" == "required"
+
+# op: updateProduct
+PATCH {{base_url}}/api/v1/products/{{pad_product_id}}
+Authorization: Bearer {{admin_token}}
+{
+  "category_id": "not-a-uuid"
+}
+HTTP 422
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+jsonpath "$.errors[?(@.field=='category_id')].code" == "invalid_format"
+
+# op: updateProduct
+PATCH {{base_url}}/api/v1/products/{{pad_product_id}}
+Authorization: Bearer {{admin_token}}
+{
+  "category_id": "{{newUuid}}"
+}
+HTTP 422
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+jsonpath "$.errors[?(@.field=='category_id')].code" == "unknown_reference"
+
+# op: deleteProduct
+DELETE {{base_url}}/api/v1/products/{{pad_product_id}}
+Authorization: Bearer {{admin_token}}
+HTTP 204
+
+# q takes at most 200 characters: 200 is accepted, 201 is a 422 too_long (categories, products and users).
+# op: listCategories
+GET {{base_url}}/api/v1/categories?q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+Authorization: Bearer {{admin_token}}
+HTTP 200
+
+# op: listCategories
+GET {{base_url}}/api/v1/categories?q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+Authorization: Bearer {{admin_token}}
+HTTP 422
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+jsonpath "$.status" == 422
+jsonpath "$.errors[?(@.field=='q')].code" == "too_long"
+
+# op: listProducts
+GET {{base_url}}/api/v1/products?q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+Authorization: Bearer {{admin_token}}
+HTTP 200
+
+# op: listProducts
+GET {{base_url}}/api/v1/products?q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+Authorization: Bearer {{admin_token}}
+HTTP 422
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+jsonpath "$.status" == 422
+jsonpath "$.errors[?(@.field=='q')].code" == "too_long"
+
+# op: listUsers
+GET {{base_url}}/api/v1/users?q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+Authorization: Bearer {{admin_token}}
+HTTP 200
+
+# op: listUsers
+GET {{base_url}}/api/v1/users?q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+Authorization: Bearer {{admin_token}}
+HTTP 422
+[Asserts]
+header "Content-Type" contains "application/problem+json"
+jsonpath "$.status" == 422
+jsonpath "$.errors[?(@.field=='q')].code" == "too_long"
+
 # op: listProducts
 GET {{base_url}}/api/v1/products?q={{token}}
 Authorization: Bearer {{admin_token}}
@@ -643,7 +818,7 @@ GET {{base_url}}/api/v1/products
 HTTP 401
 [Asserts]
 header "Content-Type" contains "application/problem+json"
-header "WWW-Authenticate" exists
+header "WWW-Authenticate" == "Bearer"
 jsonpath "$.status" == 401
 
 # op: getProduct

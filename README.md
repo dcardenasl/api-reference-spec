@@ -7,14 +7,15 @@ itself. The goal is to build the same API in several frameworks and compare them
 - `conformance/`: Hurl scenarios and scripts that lint the contract and check a running API.
 - `docs/dominio.md`: the domain (entities, roles, business rules, audit trail, asynchronous export).
 - `docs/implementar.md`: how to implement a reference and declare which spec version it passes.
+- [docs/comparison.md](docs/comparison.md): the three references compared by layer, with measurements and their limits.
 
 ## Reference implementations
 
 | Framework | Repository | Status |
 | --- | --- | --- |
-| Spring Boot | [api-reference-springboot](https://github.com/dcardenasl/api-reference-springboot) | v0.1.0, passes the conformance suite |
-| NestJS | [api-reference-nestjs](https://github.com/dcardenasl/api-reference-nestjs) | v0.1.0, passes the conformance suite |
-| Laravel | [api-reference-laravel](https://github.com/dcardenasl/api-reference-laravel) | v0.1.0, passes the conformance suite |
+| Spring Boot | [api-reference-springboot](https://github.com/dcardenasl/api-reference-springboot) | v0.2.0, passes the conformance suite |
+| NestJS | [api-reference-nestjs](https://github.com/dcardenasl/api-reference-nestjs) | v0.2.0, passes the conformance suite |
+| Laravel | [api-reference-laravel](https://github.com/dcardenasl/api-reference-laravel) | v0.2.0, passes the conformance suite |
 
 ## Validating the contract and running the suite
 

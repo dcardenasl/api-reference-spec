@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: API Reference audit
-  version: 0.1.0
+  version: 0.2.0
   description: Read-only audit trail of writes to users, categories and products.
   contact:
     name: API Reference

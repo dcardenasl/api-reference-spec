@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: API Reference catalog
-  version: 0.1.0
+  version: 0.2.0
   description: Product categories and catalog products.
   contact:
     name: API Reference
@@ -145,14 +145,14 @@ paths:
         Lists products for any authenticated user. Filters by category, active flag and price range in cents; `q`
         searches name, sku and description. Sorting accepts name, price_cents and created_at, with a `-` prefix for
         descending; the default is `-created_at`. Ties break by id ascending. A `category_id` that is not a UUID is a
-        422 with code `invalid_format`.
+        422 with code `invalid_format`; a `q` of more than 200 characters is a 422 with code `too_long`.
       tags: [Products]
       parameters:
         - $ref: './common.yaml#/components/parameters/PageParam'
         - $ref: './common.yaml#/components/parameters/PerPageParam'
         - name: q
           in: query
-          description: Case-insensitive substring search over name, sku and description. Empty is ignored.
+          description: Case-insensitive substring search over name, sku and description. Empty is ignored. At most 200 characters; 201 or more is a 422 `too_long`.
           required: false
           schema:
             type: string
@@ -207,9 +207,10 @@ paths:
       operationId: createProduct
       summary: Create a product
       description: >-
-        Creates a product. The name is measured and stored after trimming whitespace; a blank name is a 422. The sku
-        must be unique ignoring case, otherwise 409; an unknown `category_id` is a 422
-        with code `unknown_reference`. The response carries `Location` with `/api/v1/products/{id}`.
+        Creates a product. Only the name is trimmed: it is measured and stored after trimming whitespace and a blank
+        name is a 422; description is stored as sent and a sku with surrounding whitespace is `invalid_format`. The
+        sku must be unique ignoring case, otherwise 409. A `category_id` that is absent, null or empty is `required`,
+        one that is not a UUID is `invalid_format` and an unknown one is a 422 with code `unknown_reference`. The response carries `Location` with `/api/v1/products/{id}`.
       tags: [Products]
       requestBody:
         required: true
@@ -262,8 +263,9 @@ paths:
       summary: Update a product
       description: >-
         Updates any input field of a product; `id`, `created_at` and `updated_at` cannot be changed. The name is
-        measured and stored after trimming whitespace; a blank name is a 422. The sku must
-        stay unique ignoring case (409). An empty object is a 422 on `body`.
+        measured and stored after trimming whitespace; a blank name is a 422. Description and sku are never trimmed. The
+        sku must stay unique ignoring case (409). A `category_id` that is not a UUID is `invalid_format` and an unknown
+        one is `unknown_reference`. An empty object is a 422 on `body`.
       tags: [Products]
       requestBody:
         required: true

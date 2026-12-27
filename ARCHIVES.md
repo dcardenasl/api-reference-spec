@@ -6,6 +6,7 @@ Reglas en el [protocolo de trabajo](docs/protocols/protocolo-trabajo.md#2-archiv
 ## Índice
 
 - [v0.1: especificación y suite de conformidad (ARS-1 a ARS-18; publicada como v0.1.0)](#v01-especificación-y-suite-de-conformidad-ars-1-a-ars-18-publicada-como-v010)
+- [v0.2: comparativa de las tres referencias (ARS-19 a ARS-25; publicada como v0.2.0)](#v02-comparativa-de-las-tres-referencias-ars-19-a-ars-25-publicada-como-v020)
 
 ### v0.1: especificación y suite de conformidad (ARS-1 a ARS-18; publicada como v0.1.0)
 
@@ -21,3 +22,13 @@ Cierres con límite de la cola de v0.1. Su aceptación original quedó sin evide
 - [~] **ARS-18: CI de publicación y enlaces públicos.** Cierre con límite: las pruebas de la fila no demostraban los criterios. Sucesora: ARS-18-S, con `.github/scripts/check-workflows.sh`. → `ci: add quality and release workflows [ARS-18]`
 
 Tareas integradas (ARS-2-R a ARS-18-S, y sus sucesoras): ver [docs/tareas/v0.1.md](docs/tareas/v0.1.md). Sus commits están en el historial de `dev`.
+
+### v0.2: comparativa de las tres referencias (ARS-19 a ARS-25; publicada como v0.2.0)
+
+Plan: [v0.2](docs/plan/2026-12-27-v0.2-implementacion.md) · ADR: [0003](docs/adr/0003-benchmark-method.md) · Verificación: [v0.2](docs/verification/v0.2.md) · Tareas integradas: [docs/tareas/v0.2.md](docs/tareas/v0.2.md) · Release: `v0.2.0`, 2026-12-27.
+
+Gates cerrados: `V01-SUITE-REAL` y `V01-ANEXO-ACLARAR`. Siguen abiertos `V01-COBERTURA` y `V01-SCRIPTS`.
+
+Cierre con límite, completado por su sucesora ARS-20-S:
+
+- [~] **ARS-20: Arnés de medición con k6.** Carril M. Depende de: ARS-19. Plan: docs/plan/2026-12-27-v0.2-implementacion.md; ADR 0003. Archivos: `benchmarks/`, `conformance/acceptance/ars-20.sh`. Aceptación: (1) benchmarks/run.sh APP SCENARIO applies the ADR 0003 limits and pool size and reseeds before each scenario. Pruebas: `sh conformance/acceptance/ars-20.sh`. (2) It covers health, product list, product creation and login with warm-up, five runs and rotating order. Pruebas: `sh conformance/acceptance/ars-20.sh`. (3) Each call writes a JSON result with SHA, versions and hardware, and ends within 10 minutes. Pruebas: `sh conformance/acceptance/ars-20.sh`. (4) A self-test without Docker shows that HTTP errors reject a run and a variation above 15% marks it inconclusive. Pruebas: `sh conformance/acceptance/ars-20.sh`. → `feat(benchmarks): add the k6 harness [ARS-20]`

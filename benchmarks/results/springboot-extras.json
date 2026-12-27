@@ -1,0 +1,74 @@
+{
+  "app": "springboot",
+  "sha": "33c994bc2ed7ec1b2006965e6f81995b7663880b",
+  "image": "ars/springboot:v0.2.0",
+  "spec_sha": "38f1df035201f20bd54558f6bdfb045dec0e0e4a",
+  "finished_at": "2026-12-27T21:05:18Z",
+  "hardware": {
+    "os": "Darwin 25.3.0 arm64",
+    "cpu": "Apple M1 Pro"
+  },
+  "versions": {
+    "docker": "20.10.24",
+    "postgres_image": "postgres:19",
+    "k6": "k6 v2.4.0 (commit/dd9395906d, go1.27.3, linux/arm64)"
+  },
+  "image_size_bytes": 419184888,
+  "cold_start_seconds": {
+    "samples": [
+      5.491,
+      5.725,
+      5.524,
+      6.006,
+      6.132
+    ],
+    "median": 5.725,
+    "min": 5.491,
+    "max": 6.132
+  },
+  "memory_mib": {
+    "idle": {
+      "samples": [
+        304.6,
+        304.7,
+        304.8,
+        304.9,
+        305.0
+      ],
+      "median": 304.8,
+      "min": 304.6,
+      "max": 305.0
+    },
+    "under_load": {
+      "samples": [
+        352.2,
+        352.6,
+        360.1,
+        360.5,
+        360.5,
+        364.2,
+        364.4,
+        364.6
+      ],
+      "median": 360.5,
+      "min": 352.2,
+      "max": 364.6
+    },
+    "load_requests_per_second": 40
+  },
+  "export": {
+    "products": 1000,
+    "seconds": {
+      "samples": [
+        0.523,
+        0.871,
+        0.766,
+        0.914,
+        0.833
+      ],
+      "median": 0.833,
+      "min": 0.523,
+      "max": 0.914
+    }
+  }
+}

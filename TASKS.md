@@ -5,13 +5,11 @@ Reglas en el [protocolo de trabajo](docs/protocols/protocolo-trabajo.md).
 
 ## Siguiente paso
 
-v0.1.0 cerrada en `dev` (CHANGELOG, ROADMAP, ARCHIVES y [verificación](docs/verification/v0.1.md)). Pendiente, cada
-paso con aprobación de David: commit `chore: release v0.1.0` como último de `dev`, PR de `dev` a `main`, merge, tag
-`v0.1.0` sobre `main` y comprobación de `release.yml`. Después, David decide la próxima entrega.
+v0.2.0 aprobada para publicar. David decide la próxima entrega.
 
 ## Cola activa
 
-Vacía. La cola de v0.1 está archivada en [ARCHIVES.md](ARCHIVES.md).
+Vacía. Las colas de v0.1 y v0.2 están archivadas en [ARCHIVES.md](ARCHIVES.md).
 
 ## Versiones planificadas
 
@@ -32,14 +30,6 @@ Plan: docs/plan/<fecha>-v0.1-implementacion.md · ADR: docs/adr/0001-<tema>.md �
 Verificaciones que no se pudieron ejecutar. Se cierran solo con evidencia escrita.
 Revisión en cada release con `dcl gate-report`.
 
-- [ ] **V01-SUITE-REAL: Ejecutar la suite contra una implementación.** **Pendiente, sin evidencia:** las tres referencias
-  ejecutan la suite en sus repositorios, pero esta spec no tiene aún la salida adjunta.
-  Se cierra cuando una referencia pase `sh conformance/run.sh <BASE_URL>` con código 0 y la salida se adjunte en `docs/verification/`.
-  Tipo: verificacion. Dueño: DCL. Abierto: v0.1.
-- [ ] **V01-ANEXO-ACLARAR: Puntos que el Anexo A no fija.** **Pendiente, sin evidencia:** ruta de health, refresh
-  desconocido, email mal formado en login, máximo de `q` y `WWW-Authenticate` comparado de forma exacta. Se cierra con
-  la decisión de David antes de v0.2.
-  Tipo: verificacion. Dueño: David. Abierto: v0.1.
 - [ ] **V01-COBERTURA: Reglas del Anexo A sin escenario.** **Pendiente, sin evidencia:** observaciones O-5 y O-6 del
   informe de v0.1. Se cierra con escenarios ejecutados contra v0.2 o con su paso a la Reserva por decisión de David.
   Tipo: verificacion. Dueño: DCL. Abierto: v0.1.
