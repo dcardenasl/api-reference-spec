@@ -2,32 +2,59 @@
   "app": "laravel",
   "sha": "16071bada4ff71a061c9c16ceaf0fcafea1df526",
   "image": "ars/laravel:v0.2.0",
-  "spec_sha": "2c4d6b5df9bdf8aaf0b7a1f01a4aa17c57e6151c",
-  "finished_at": "2026-12-27T16:17:53Z",
+  "spec_sha": "38f1df035201f20bd54558f6bdfb045dec0e0e4a",
+  "finished_at": "2026-12-27T21:10:59Z",
   "hardware": {
     "os": "Darwin 25.3.0 arm64",
     "cpu": "Apple M1 Pro"
   },
   "versions": {
     "docker": "20.10.24",
-    "postgres_image": "postgres:19"
+    "postgres_image": "postgres:19",
+    "k6": "k6 v2.4.0 (commit/dd9395906d, go1.27.3, linux/arm64)"
   },
   "image_size_bytes": 654908059,
   "cold_start_seconds": {
     "samples": [
-      1.139,
-      1.01,
-      1.036,
-      1.047,
-      1.039
+      3.331,
+      1.739,
+      3.23,
+      3.205,
+      1.481
     ],
-    "median": 1.039,
-    "min": 1.01,
-    "max": 1.139
+    "median": 3.205,
+    "min": 1.481,
+    "max": 3.331
   },
   "memory_mib": {
-    "idle": 69.0,
-    "under_load": 106.3
+    "idle": {
+      "samples": [
+        69.3,
+        69.3,
+        69.3,
+        69.3,
+        69.3
+      ],
+      "median": 69.3,
+      "min": 69.3,
+      "max": 69.3
+    },
+    "under_load": {
+      "samples": [
+        80.0,
+        80.5,
+        80.5,
+        80.6,
+        80.7,
+        81.3,
+        81.4,
+        81.8
+      ],
+      "median": 80.65,
+      "min": 80.0,
+      "max": 81.8
+    },
+    "load_requests_per_second": 40
   },
   "export": {
     "products": 1000,

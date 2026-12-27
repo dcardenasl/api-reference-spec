@@ -2,46 +2,73 @@
   "app": "nestjs",
   "sha": "8ecb8afbb7b1523866a0f535035fdc5f548c23ec",
   "image": "ars/nestjs:v0.2.0",
-  "spec_sha": "2c4d6b5df9bdf8aaf0b7a1f01a4aa17c57e6151c",
-  "finished_at": "2026-12-27T16:15:44Z",
+  "spec_sha": "38f1df035201f20bd54558f6bdfb045dec0e0e4a",
+  "finished_at": "2026-12-27T21:07:53Z",
   "hardware": {
     "os": "Darwin 25.3.0 arm64",
     "cpu": "Apple M1 Pro"
   },
   "versions": {
     "docker": "20.10.24",
-    "postgres_image": "postgres:19"
+    "postgres_image": "postgres:19",
+    "k6": "k6 v2.4.0 (commit/dd9395906d, go1.27.3, linux/arm64)"
   },
   "image_size_bytes": 861295307,
   "cold_start_seconds": {
     "samples": [
-      1.868,
-      1.703,
-      1.788,
-      1.726,
-      1.743
+      3.371,
+      3.371,
+      2.813,
+      2.81,
+      3.298
     ],
-    "median": 1.743,
-    "min": 1.703,
-    "max": 1.868
+    "median": 3.298,
+    "min": 2.81,
+    "max": 3.371
   },
   "memory_mib": {
-    "idle": 75.7,
-    "under_load": 123.6
+    "idle": {
+      "samples": [
+        76.5,
+        76.8,
+        77.2,
+        77.5,
+        77.8
+      ],
+      "median": 77.2,
+      "min": 76.5,
+      "max": 77.8
+    },
+    "under_load": {
+      "samples": [
+        120.6,
+        115.6,
+        115.9,
+        116.0,
+        116.3,
+        115.8,
+        116.0,
+        116.1
+      ],
+      "median": 116.0,
+      "min": 115.6,
+      "max": 120.6
+    },
+    "load_requests_per_second": 40
   },
   "export": {
     "products": 1000,
     "seconds": {
       "samples": [
-        0.915,
-        0.743,
-        0.856,
-        0.667,
-        0.784
+        0.119,
+        0.511,
+        0.772,
+        0.769,
+        0.704
       ],
-      "median": 0.784,
-      "min": 0.667,
-      "max": 0.915
+      "median": 0.704,
+      "min": 0.119,
+      "max": 0.772
     }
   }
 }

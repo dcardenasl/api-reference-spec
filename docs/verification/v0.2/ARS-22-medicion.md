@@ -45,13 +45,20 @@ Entre paréntesis, el coeficiente de variación. Sobre 15 % el resultado es inco
 
 ## Otras cifras
 
+Mediana y, entre paréntesis, mínimo y máximo. La memoria se muestrea con `docker stats`: 5 muestras en reposo y 8
+bajo el listado a 40 peticiones por segundo, una carga que las tres soportan.
+
 | Cifra | Spring Boot | NestJS | Laravel |
 |---|---|---|---|
 | Tamaño de imagen (MB) | 419 | 861 | 655 |
-| Arranque en frío, mediana (s) | 5,54 | 1,74 | 1,04 |
-| Memoria en reposo (MiB) | 304 | 76 | 69 |
-| Memoria bajo carga, máximo muestreado (MiB) | 366 | 124 | 106 |
-| Exportar 1000 productos, mediana (s) | 0,79 | 0,78 | 3 |
+| Arranque en frío (s) | 5,73 (5,49 a 6,13) | 3,30 (2,81 a 3,37) | 3,21 (1,48 a 3,33) |
+| Memoria en reposo (MiB) | 305 (305 a 305) | 77 (77 a 78) | 69 (69 a 69) |
+| Memoria bajo carga (MiB) | 361 (352 a 365) | 116 (116 a 121) | 81 (80 a 82) |
+| Exportar 1000 productos (s) | 0,83 (0,52 a 0,91) | 0,70 (0,12 a 0,77) | 3 (3 a 3) |
+
+Los extras se midieron dos veces, porque la primera no guardaba la dispersión de la memoria. El arranque en frío de la
+primera pasada dio 5,54, 1,74 y 1,04 s (commit `7e31a09`): la diferencia en NestJS y Laravel muestra que esa cifra
+depende del estado de la máquina y solo admite decir que Spring Boot arranca más lento que las otras dos.
 
 ## Límites de la medición
 
@@ -67,3 +74,13 @@ Entre paréntesis, el coeficiente de variación. Sobre 15 % el resultado es inco
 - Las marcas de tiempo de los trabajos de Laravel tienen resolución de 1 s. La duración de su exportación incluye la
   espera del sondeo de la cola, que es distinto en cada app.
 - Login depende sobre todo de los parámetros del hash de contraseñas de cada app.
+- El arranque en frío termina en el primer 200 de `/health`. El worker de Laravel arranca después; en las otras dos
+  va en el proceso de la API.
+- El arnés no registra las peticiones que k6 no alcanzó a enviar a tasa fija. En creación de Spring Boot y en salud y
+  listado de Laravel alguna corrida quedó apenas bajo lo pedido; esas celdas ya son inconclusas.
+- El ruido no explica por sí solo toda la dispersión: también es alta en latencias de decenas o cientos de ms (listado
+  de Laravel y login de NestJS).
+- Las cifras de saturación citadas arriba (100 creaciones pedidas y unas 70 atendidas, CPU de PostgreSQL y de la API)
+  salen de ejecuciones de prueba de la sesión y no se guardaron como resultados.
+- El arnés no comprueba que el worker de Laravel siga vivo durante los escenarios de carga; la exportación, que lo
+  necesita, sí terminó.
