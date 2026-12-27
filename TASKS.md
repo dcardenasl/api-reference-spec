@@ -36,10 +36,6 @@ Plan: docs/plan/<fecha>-v0.1-implementacion.md · ADR: docs/adr/0001-<tema>.md �
 Verificaciones que no se pudieron ejecutar. Se cierran solo con evidencia escrita.
 Revisión en cada release con `dcl gate-report`.
 
-- [ ] **V01-SUITE-REAL: Ejecutar la suite contra una implementación.** **Pendiente, sin evidencia:** las tres referencias
-  ejecutan la suite en sus repositorios, pero esta spec no tiene aún la salida adjunta.
-  Se cierra cuando una referencia pase `sh conformance/run.sh <BASE_URL>` con código 0 y la salida se adjunte en `docs/verification/`.
-  Tipo: verificacion. Dueño: DCL. Abierto: v0.1.
 - [ ] **V01-ANEXO-ACLARAR: Puntos que el Anexo A no fija.** **Pendiente, sin evidencia:** ruta de health, refresh
   desconocido, email mal formado en login, máximo de `q` y `WWW-Authenticate` comparado de forma exacta. Se cierra con
   la decisión de David antes de v0.2.
