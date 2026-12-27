@@ -36,7 +36,8 @@ What the table shows:
 ## Measurements
 
 The method is [ADR 0003](adr/0003-benchmark-method.md). The raw results, the scripts and the versions are in
-[`benchmarks/`](../benchmarks/). The tables below are produced by [`benchmarks/report.sh`](../benchmarks/report.sh) from
+[`benchmarks/`](../benchmarks/); each result file records in `spec_sha` the commit of the harness that produced it. The
+tables below are produced by [`benchmarks/report.sh`](../benchmarks/report.sh) from
 `benchmarks/results/`, and a check compares them with its output byte by byte. The static metrics come from
 [`benchmarks/metrics.sh`](../benchmarks/metrics.sh), run on each tag and saved in `benchmarks/results/metrics.txt`.
 

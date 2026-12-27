@@ -51,9 +51,9 @@ bajo el listado a 40 peticiones por segundo, una carga que las tres soportan.
 | Cifra | Spring Boot | NestJS | Laravel |
 |---|---|---|---|
 | Tamaño de imagen (MB) | 419 | 861 | 655 |
-| Arranque en frío (s) | 5,73 (5,49 a 6,13) | 3,30 (2,81 a 3,37) | 3,21 (1,48 a 3,33) |
-| Memoria en reposo (MiB) | 305 (305 a 305) | 77 (77 a 78) | 69 (69 a 69) |
-| Memoria bajo carga (MiB) | 361 (352 a 365) | 116 (116 a 121) | 81 (80 a 82) |
+| Arranque en frío (s) | 5,72 (5,49 a 6,13) | 3,30 (2,81 a 3,37) | 3,21 (1,48 a 3,33) |
+| Memoria en reposo (MiB) | 305 (305 a 305) | 77 (76 a 78) | 69 (69 a 69) |
+| Memoria bajo carga (MiB) | 360 (352 a 365) | 116 (116 a 121) | 81 (80 a 82) |
 | Exportar 1000 productos (s) | 0,83 (0,52 a 0,91) | 0,70 (0,12 a 0,77) | 3 (3 a 3) |
 
 Los extras se midieron dos veces, porque la primera no guardaba la dispersión de la memoria. El arranque en frío de la
