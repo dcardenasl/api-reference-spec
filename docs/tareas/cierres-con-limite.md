@@ -15,3 +15,7 @@ Cierre con límite: QA could not verify C15 coverage because the criterion did n
 ## ARS-18
 
 Cierre con límite: Las pruebas de la fila no demostraban los criterios; la rama trae un script que si los comprueba. La aceptación sigue pendiente.
+
+## ARS-20
+
+Cierre con límite: The time limit depends on ps, which the runner sandbox blocks; David approved the successor.. La aceptación sigue pendiente.
