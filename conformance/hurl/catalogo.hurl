@@ -574,7 +574,7 @@ jsonpath "$.description" == "  second description  "
 POST {{base_url}}/api/v1/products
 Authorization: Bearer {{admin_token}}
 {
-  "sku": " pad-{{newUuid}} ",
+  "sku": " pad-{{token}} ",
   "name": "Padded sku",
   "price_cents": 100,
   "category_id": "{{category_id}}"
@@ -589,7 +589,7 @@ jsonpath "$.errors[?(@.field=='sku')].code" == "invalid_format"
 PATCH {{base_url}}/api/v1/products/{{pad_product_id}}
 Authorization: Bearer {{admin_token}}
 {
-  "sku": " pad-{{newUuid}} "
+  "sku": " pad-{{token}} "
 }
 HTTP 422
 [Asserts]

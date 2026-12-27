@@ -7,7 +7,7 @@ need_str openapi/common.yaml "At most 200" "exactly \`Bearer\`"
 need_str openapi/auth.yaml "An unknown, used, expired" "invalid_format"
 need_str CHANGELOG.md "Only names are trimmed" "absent, null or empty value is \`required\`" "at most 200 characters" "exactly \`Bearer\`"
 f=conformance/hurl/catalogo.hurl
-need_str $f '"description": "  padded description  "' 'jsonpath "$.description" == "  padded description  "' '"sku": " pad-{{newUuid}} "' '"category_id": "not-a-uuid"' '"category_id": null' '"category_id": ""' 'unknown_reference' 'jsonpath "$.errors[?(@.field==' "q=$(printf 'a%.0s' $(seq 200))" "q=$(printf 'a%.0s' $(seq 201))" 'header "WWW-Authenticate" == "Bearer"'
+need_str $f '"description": "  padded description  "' 'jsonpath "$.description" == "  padded description  "' '"sku": " pad-{{token}} "' '"category_id": "not-a-uuid"' '"category_id": null' '"category_id": ""' 'unknown_reference' 'jsonpath "$.errors[?(@.field==' "q=$(printf 'a%.0s' $(seq 200))" "q=$(printf 'a%.0s' $(seq 201))" 'header "WWW-Authenticate" == "Bearer"'
 [ "$(grep -c "jsonpath \"\$.errors\[?(@.field=='q')\].code\" == \"too_long\"" $f)" -ge 3 ] || fail "$f lacks too_long for q on the three listings"
 ! grep -q 'WWW-Authenticate" exists' conformance/hurl/*.hurl || fail "WWW-Authenticate must be compared with == \"Bearer\""
 need_str conformance/hurl/auth.hurl "refresh 401: unknown token" "@.code=='invalid_format'" 'header "WWW-Authenticate" == "Bearer"'
