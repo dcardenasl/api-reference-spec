@@ -1,0 +1,47 @@
+{
+  "app": "laravel",
+  "sha": "16071bada4ff71a061c9c16ceaf0fcafea1df526",
+  "image": "ars/laravel:v0.2.0",
+  "spec_sha": "2c4d6b5df9bdf8aaf0b7a1f01a4aa17c57e6151c",
+  "finished_at": "2026-12-27T16:17:53Z",
+  "hardware": {
+    "os": "Darwin 25.3.0 arm64",
+    "cpu": "Apple M1 Pro"
+  },
+  "versions": {
+    "docker": "20.10.24",
+    "postgres_image": "postgres:19"
+  },
+  "image_size_bytes": 654908059,
+  "cold_start_seconds": {
+    "samples": [
+      1.139,
+      1.01,
+      1.036,
+      1.047,
+      1.039
+    ],
+    "median": 1.039,
+    "min": 1.01,
+    "max": 1.139
+  },
+  "memory_mib": {
+    "idle": 69.0,
+    "under_load": 106.3
+  },
+  "export": {
+    "products": 1000,
+    "seconds": {
+      "samples": [
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0
+      ],
+      "median": 3.0,
+      "min": 3.0,
+      "max": 3.0
+    }
+  }
+}
