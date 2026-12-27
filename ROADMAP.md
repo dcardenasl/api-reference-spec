@@ -5,15 +5,16 @@ Este documento decide el orden y el alcance de las versiones. Lo gobierna el
 
 | | |
 |---|---|
-| Última revisión | 2026-12-26 |
+| Última revisión | 2026-12-27 |
 | Última versión publicada | v0.1.0 (2026-12-26) |
-| Próxima entrega | Por decidir (David) |
+| Próxima entrega | v0.2, plan en espera de aprobación |
 
 ## Secuencia acordada
 
 | Versión | Entrega | Estado | Depende de |
 |---|---|---|---|
 | v0.1 | Especificación y suite de conformidad | Publicada v0.1.0 | Nada |
+| v0.2 | Comparativa de las tres referencias, con rendimiento | Planificada | v0.1 |
 
 Estados permitidos: `Planificada` y `Publicada vX.Y.Z`. Los estados intermedios se leen en `TASKS.md`.
 
@@ -33,6 +34,15 @@ Ideas sin versión ni compromiso. Una línea y el motivo.
 
 Se añade una entrada por decisión, la más reciente arriba. No se borran las anteriores.
 Usa la plantilla `entrada-registro.md`.
+
+### 2026-12-27: v0.2, comparativa de las tres referencias
+
+- **Decisión:** David pide planificar la comparativa (v0.5 del programa) en este repositorio, con rendimiento, igualando
+  antes las diferencias entre apps y cerrando solo las verificaciones `V01` que la afectan.
+- **Por qué ahora:** las tres referencias están publicadas.
+- **Fuera de alcance:** `V01-COBERTURA`, `V01-SCRIPTS`, un cuarto framework y afinar las apps para la medición.
+- **Renumeración:** ninguna.
+- **Entrevista:** cuatro preguntas en sesión. Abierto: aprobación del plan y del ADR 0003.
 
 ### 2026-12-26: Publicación de v0.1.0
 
