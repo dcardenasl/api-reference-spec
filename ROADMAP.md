@@ -7,7 +7,7 @@ Este documento decide el orden y el alcance de las versiones. Lo gobierna el
 |---|---|
 | Última revisión | 2026-12-27 |
 | Última versión publicada | v0.1.0 (2026-12-26) |
-| Próxima entrega | v0.2, plan en espera de aprobación |
+| Próxima entrega | v0.2, comparativa (en curso) |
 
 ## Secuencia acordada
 
@@ -42,7 +42,7 @@ Usa la plantilla `entrada-registro.md`.
 - **Por qué ahora:** las tres referencias están publicadas.
 - **Fuera de alcance:** `V01-COBERTURA`, `V01-SCRIPTS`, un cuarto framework y afinar las apps para la medición.
 - **Renumeración:** ninguna.
-- **Entrevista:** cuatro preguntas en sesión. Abierto: aprobación del plan y del ADR 0003.
+- **Entrevista:** cuatro preguntas en sesión. David aprueba el plan y el ADR 0003 el mismo día, con `category_id` como `invalid_format` y `q` hasta 200.
 
 ### 2026-12-26: Publicación de v0.1.0
 
