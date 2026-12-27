@@ -1,7 +1,7 @@
 app=springboot
 image=ars/springboot:v0.2.0
 sha=33c994bc2ed7ec1b2006965e6f81995b7663880b
-spec_sha=2c4d6b5df9bdf8aaf0b7a1f01a4aa17c57e6151c
+spec_sha=13027ff5ae616a25bbd7a03f1ebc9295a402bc4c
 
 run: linting the contract
 lint: checking openapi/openapi.yaml (must pass)
@@ -18,57 +18,57 @@ lint: checking openapi/audit.yaml (must pass)
 No results with a severity of 'warn' or higher found!
 lint: checking an invalid contract (must fail)
 
-/private/var/folders/ln/y5fq9gts5jq4pwvszj8gvv0h0000gn/T/tmp.zlmFJTx9R8/openapi/auth.yaml
+/private/var/folders/ln/y5fq9gts5jq4pwvszj8gvv0h0000gn/T/tmp.V1OzvqG0wu/openapi/auth.yaml
  11:9  warning  operation-operationId  Operation must have "operationId".  paths./api/v1/health.get
 
 ✖ 1 problem (0 errors, 1 warning, 0 infos, 0 hints)
 lint: invalid contract rejected as expected
 lint: ok
-run: waiting for http://127.0.0.1:49568/api/v1/health
+run: waiting for http://127.0.0.1:50511/api/v1/health
 warning: <includes> predicate is now deprecated in favor of <contains> predicate
-Success conformance/hurl/auditoria.hurl (36 request(s) in 833 ms)
+Success conformance/hurl/auditoria.hurl (36 request(s) in 717 ms)
 --------------------------------------------------------------------------------
 Executed files:    1
-Executed requests: 36 (43.0/s)
+Executed requests: 36 (49.8/s)
 Succeeded files:   1 (100.0%)
 Failed files:      0 (0.0%)
-Duration:          838 ms (0h:0m:0s:838ms)
+Duration:          723 ms (0h:0m:0s:723ms)
 
 run: PASS conformance/hurl/auditoria.hurl
-Success conformance/hurl/auth.hurl (44 request(s) in 517 ms)
+Success conformance/hurl/auth.hurl (44 request(s) in 497 ms)
 --------------------------------------------------------------------------------
 Executed files:    1
-Executed requests: 44 (84.6/s)
+Executed requests: 44 (88.0/s)
 Succeeded files:   1 (100.0%)
 Failed files:      0 (0.0%)
-Duration:          520 ms (0h:0m:0s:520ms)
+Duration:          500 ms (0h:0m:0s:500ms)
 
 run: PASS conformance/hurl/auth.hurl
-Success conformance/hurl/catalogo.hurl (99 request(s) in 1962 ms)
+Success conformance/hurl/catalogo.hurl (99 request(s) in 1897 ms)
 --------------------------------------------------------------------------------
 Executed files:    1
-Executed requests: 99 (50.2/s)
+Executed requests: 99 (52.0/s)
 Succeeded files:   1 (100.0%)
 Failed files:      0 (0.0%)
-Duration:          1973 ms (0h:0m:1s:973ms)
+Duration:          1903 ms (0h:0m:1s:903ms)
 
 run: PASS conformance/hurl/catalogo.hurl
-Success conformance/hurl/exportacion.hurl (25 request(s) in 2507 ms)
+Success conformance/hurl/exportacion.hurl (25 request(s) in 2412 ms)
 --------------------------------------------------------------------------------
 Executed files:    1
-Executed requests: 25 (10.0/s)
+Executed requests: 25 (10.4/s)
 Succeeded files:   1 (100.0%)
 Failed files:      0 (0.0%)
-Duration:          2509 ms (0h:0m:2s:509ms)
+Duration:          2414 ms (0h:0m:2s:414ms)
 
 run: PASS conformance/hurl/exportacion.hurl
-Success conformance/hurl/rbac.hurl (45 request(s) in 921 ms)
+Success conformance/hurl/rbac.hurl (45 request(s) in 928 ms)
 --------------------------------------------------------------------------------
 Executed files:    1
-Executed requests: 45 (48.7/s)
+Executed requests: 45 (48.3/s)
 Succeeded files:   1 (100.0%)
 Failed files:      0 (0.0%)
-Duration:          924 ms (0h:0m:0s:924ms)
+Duration:          931 ms (0h:0m:0s:931ms)
 
 run: PASS conformance/hurl/rbac.hurl
 run: 5 passed, 0 failed

@@ -5,6 +5,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versio
 
 ## [Unreleased]
 
+### Added
+- Comparison of the Spring Boot, NestJS and Laravel references by layer, with measurements and their limits (`docs/comparison.md`), and the decision record of the benchmark method.
+- Benchmark harness with k6 (`benchmarks/`) and static metrics script, with the raw results.
+
 ### Changed
 - Only names are trimmed: `description` is stored as sent and a `sku` with surrounding whitespace is `invalid_format`.
 - Body `category_id`: a value that is not a UUID is `invalid_format`, an unknown one is `unknown_reference`, and on creation an absent, null or empty value is `required`.
