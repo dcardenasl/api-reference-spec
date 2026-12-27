@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: API Reference common components
-  version: 0.1.0
+  version: 0.2.0
   description: Shared security scheme, parameters, responses and schemas referenced by the other contract files.
   contact:
     name: API Reference
