@@ -31,7 +31,7 @@ count_re() {
 # gates FILE... -> comma list of the quality tools that appear in the given files, in fixed order
 gates() {
   out=""
-  for t in checkstyle spotbugs pmd spotless jacoco detekt errorprone eslint prettier tsc jest-coverage husky pint phpstan larastan psalm rector; do
+  for t in checkstyle spotbugs pmd spotless jacoco detekt errorprone archunit eslint oxlint dependency-cruiser prettier tsc jest-coverage husky pint phpstan larastan deptrac psalm rector; do
     case $t in
       jest-coverage) pat='coverageThreshold' ;;
       tsc) pat='tsc --noEmit|"typecheck"' ;;

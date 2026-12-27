@@ -29,6 +29,9 @@ What the table shows:
   in the API process; Laravel runs it as a separate process, which in the measurement shares the API container limits.
 - All three store only the hash of the refresh token and revoke the whole family when a used token comes back. They
   differ in the password hash: BCrypt in Spring Boot, argon2id in the other two.
+- One behaviour differs even though all three pass the suite: NestJS trims the spaces around `q` before checking its
+  length and searching; Spring Boot and Laravel use it as received. The contract does not say which is right and the
+  conformance suite does not test it.
 
 ## Measurements
 
@@ -59,7 +62,7 @@ Machine: Apple M1 Pro, Darwin 25.3.0 arm64, Docker 20.10.24 with 4 CPUs and 7.7 
 | Test lines | 4374 | 5015 | 3249 |
 | Tests | 251 | 260 | 197 |
 | Direct dependencies | 20 | 13 | 2 |
-| Quality gates | spotless | prettier,tsc | pint,phpstan,larastan |
+| Quality gates | spotless,archunit | oxlint,dependency-cruiser,prettier,tsc | pint,phpstan,larastan,deptrac |
 
 #### Throughput at fixed concurrency (requests per second, median)
 
