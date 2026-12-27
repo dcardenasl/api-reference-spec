@@ -1,0 +1,60 @@
+# Spectral ruleset for the API reference contract. Run it with conformance/lint.sh.
+extends: ["spectral:oas"]
+rules:
+  operation-summary:
+    description: Every operation must have a summary.
+    message: "Operation must have a summary."
+    severity: error
+    given: "$.paths[*][get,put,post,delete,options,head,patch,trace]"
+    then:
+      field: summary
+      function: truthy
+  operation-description:
+    description: Every operation must have a description.
+    message: "Operation must have a description."
+    severity: error
+    given: "$.paths[*][get,put,post,delete,options,head,patch,trace]"
+    then:
+      field: description
+      function: truthy
+  operation-id-camel-case:
+    description: operationId must be camelCase.
+    message: "operationId must be camelCase: {{value}}"
+    severity: error
+    given: "$.paths[*][get,put,post,delete,options,head,patch,trace].operationId"
+    then:
+      function: pattern
+      functionOptions:
+        match: "^[a-z][A-Za-z0-9]+$"
+  info-version-semver:
+    description: info.version must be a semantic version (MAJOR.MINOR.PATCH).
+    message: "info.version must match MAJOR.MINOR.PATCH: {{value}}"
+    severity: error
+    given: "$.info.version"
+    then:
+      function: pattern
+      functionOptions:
+        match: "^\\d+\\.\\d+\\.\\d+$"
+  schema-additional-properties-false:
+    description: Every object schema must declare additionalProperties.
+    message: "Object schema must declare additionalProperties."
+    severity: error
+    given: "$..[?(@ && @.type === 'object' && @.properties)]"
+    then:
+      field: additionalProperties
+      function: defined
+overrides:
+  # Spectral 6.17.1 rejects any `$ref` path item in OpenAPI 3.1 (oas3-schema reports the path key as an unevaluated
+  # property, even for a valid local reference). The root contract composes its paths from the area files with
+  # path item `$ref`, as the plan requires, so the schema rule is switched off for the `paths` node of the root
+  # file only. The referenced operations are covered by the schema rule because conformance/lint.sh lints each area
+  # file (auth, users, catalog, jobs, audit) as a full document; every other rule also applies to them.
+  - files: ["openapi/openapi.yaml#/paths"]
+    rules:
+      oas3-schema: "off"
+  # The area files are linted as stand-alone documents. They carry no `servers` and no global `tags`: both live in the
+  # root file, which is linted with these two rules on.
+  - files: ["openapi/auth.yaml", "openapi/users.yaml", "openapi/catalog.yaml", "openapi/jobs.yaml", "openapi/audit.yaml"]
+    rules:
+      oas3-api-servers: "off"
+      operation-tag-defined: "off"

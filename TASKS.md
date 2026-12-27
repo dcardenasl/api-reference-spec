@@ -1,0 +1,54 @@
+# api-reference-spec: Tareas
+
+Contiene las colas activas y las colas preparadas para versiones planificadas. Lo completado vive en [ARCHIVES.md](ARCHIVES.md).
+Reglas en el [protocolo de trabajo](docs/protocols/protocolo-trabajo.md).
+
+## Siguiente paso
+
+v0.1.0 cerrada en `dev` (CHANGELOG, ROADMAP, ARCHIVES y [verificación](docs/verification/v0.1.md)). Pendiente, cada
+paso con aprobación de David: commit `chore: release v0.1.0` como último de `dev`, PR de `dev` a `main`, merge, tag
+`v0.1.0` sobre `main` y comprobación de `release.yml`. Después, David decide la próxima entrega.
+
+## Cola activa
+
+Vacía. La cola de v0.1 está archivada en [ARCHIVES.md](ARCHIVES.md).
+
+## Versiones planificadas
+
+Las versiones aprobadas cuyo plan está listo pueden tener una cola preparada aquí. No es ejecutable hasta que David apruebe iniciar la versión y se cumplan sus dependencias.
+
+<!-- Formato de una cola:
+
+### v0.1: <entrega>
+
+Plan: docs/plan/<fecha>-v0.1-implementacion.md · ADR: docs/adr/0001-<tema>.md · Roadmap: ROADMAP.md
+
+- [ ] **ABC-1: Título corto.** Depende de: nada. Casos: C1, C2. Archivos: src/...
+      → feat(scope): subject in english
+-->
+
+## Gates externos abiertos
+
+Verificaciones que no se pudieron ejecutar. Se cierran solo con evidencia escrita.
+Revisión en cada release con `dcl gate-report`.
+
+- [ ] **V01-SUITE-REAL: Ejecutar la suite contra una implementación.** **Pendiente, sin evidencia:** las tres referencias
+  ejecutan la suite en sus repositorios, pero esta spec no tiene aún la salida adjunta.
+  Se cierra cuando una referencia pase `sh conformance/run.sh <BASE_URL>` con código 0 y la salida se adjunte en `docs/verification/`.
+  Tipo: verificacion. Dueño: DCL. Abierto: v0.1.
+- [ ] **V01-ANEXO-ACLARAR: Puntos que el Anexo A no fija.** **Pendiente, sin evidencia:** ruta de health, refresh
+  desconocido, email mal formado en login, máximo de `q` y `WWW-Authenticate` comparado de forma exacta. Se cierra con
+  la decisión de David antes de v0.2.
+  Tipo: verificacion. Dueño: David. Abierto: v0.1.
+- [ ] **V01-COBERTURA: Reglas del Anexo A sin escenario.** **Pendiente, sin evidencia:** observaciones O-5 y O-6 del
+  informe de v0.1. Se cierra con escenarios ejecutados contra v0.2 o con su paso a la Reserva por decisión de David.
+  Tipo: verificacion. Dueño: DCL. Abierto: v0.1.
+- [ ] **V01-SCRIPTS: Diferencias de los scripts con la guía del plan.** **Pendiente, sin evidencia:** espera de salud de
+  `run.sh`, contraseña en la línea de comandos, `HURL_BIN` y `lint.sh --self-test` (O-7 a O-9 del informe). Se cierra con
+  los cambios o con la enmienda del plan.
+  Tipo: verificacion. Dueño: DCL. Abierto: v0.1.
+
+<!-- Formato de un gate:
+
+- [ ] **V01-VERIFY: Qué falta verificar.** **Pendiente, sin evidencia:** motivo y cómo se cerrará.
+-->

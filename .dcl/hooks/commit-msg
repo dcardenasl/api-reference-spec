@@ -25,13 +25,22 @@ lines="$(printf '%s\n' "$msg" | grep -c . || true)"
 re='^(feat|fix|docs|chore|refactor|test|perf|style|ci|build)(\([a-z0-9][a-z0-9._/-]*\))?: [a-z][^[:cntrl:]]*$'
 printf '%s\n' "$first" | grep -Eq "$re" || fail "formato esperado: type(scope): subject (minuscula tras los dos puntos)"
 
-if printf '%s\n' "$msg" | grep -Eqi 'claude|anthropic|co-authored|\bai\b|generated with'; then
+root="$(git rev-parse --show-toplevel 2>/dev/null || true)"
+tiene_tarea_check=0
+if [ -n "$root" ] && [ -f "$root/.dcl/dcl.py" ] && command -v python3 >/dev/null 2>&1; then
+  tiene_tarea_check=1
+fi
+
+msg_atrib="$msg"
+if [ "$tiene_tarea_check" -eq 1 ]; then
+  msg_atrib="$(printf '%s\n' "$msg" | sed -E 's/( *\[[A-Za-z][A-Za-z0-9._-]*\])+ *$//')"
+fi
+if printf '%s\n' "$msg_atrib" | grep -Eqi 'claude|anthropic|co-authored|\bai\b|generated with'; then
   fail "no se permite atribucion de IA ni trailers"
 fi
 
 # Convencion de id de tarea (ADR 0003). Solo si el proyecto tiene el kit instalado.
 # Violacion de la regla (codigo 1): bloquea. No poder ejecutar la comprobacion: el commit pasa y se avisa.
-root="$(git rev-parse --show-toplevel 2>/dev/null || true)"
 if [ -n "$root" ] && [ -f "$root/.dcl/dcl.py" ]; then
   amend=""
   # git no avisa al hook de --amend: se lee la linea de comandos del proceso padre (git acepta abreviaturas, --am minimo).
@@ -41,7 +50,7 @@ if [ -n "$root" ] && [ -f "$root/.dcl/dcl.py" ]; then
     echo "commit-msg: AVISO: no se pudo leer el proceso padre (ps); no se sabe si es --amend y se evalua contra HEAD." >&2
   fi
   rc=0
-  if command -v python3 >/dev/null 2>&1; then
+  if [ "$tiene_tarea_check" -eq 1 ]; then
     (cd "$root" && python3 .dcl/dcl.py tarea-check --mensaje "$msg_file" $amend) || rc=$?
   else
     rc=127
@@ -50,6 +59,9 @@ if [ -n "$root" ] && [ -f "$root/.dcl/dcl.py" ]; then
     echo "  mensaje: $first" >&2
     exit 1
   elif [ "$rc" -ne 0 ]; then
+    if printf '%s\n' "$msg" | grep -Eqi 'claude|anthropic|co-authored|\bai\b|generated with'; then
+      fail "no se permite atribucion de IA ni trailers"
+    fi
     echo "commit-msg: AVISO: no se pudo comprobar el id de tarea (codigo $rc); el commit NO fue comprobado y continua." >&2
   fi
 fi
