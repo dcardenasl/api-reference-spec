@@ -1,0 +1,75 @@
+app=laravel
+image=ars/laravel:v0.2.0
+sha=16071bada4ff71a061c9c16ceaf0fcafea1df526
+spec_sha=2c4d6b5df9bdf8aaf0b7a1f01a4aa17c57e6151c
+
+run: linting the contract
+lint: checking openapi/openapi.yaml (must pass)
+No results with a severity of 'warn' or higher found!
+lint: checking openapi/auth.yaml (must pass)
+No results with a severity of 'warn' or higher found!
+lint: checking openapi/users.yaml (must pass)
+No results with a severity of 'warn' or higher found!
+lint: checking openapi/catalog.yaml (must pass)
+No results with a severity of 'warn' or higher found!
+lint: checking openapi/jobs.yaml (must pass)
+No results with a severity of 'warn' or higher found!
+lint: checking openapi/audit.yaml (must pass)
+No results with a severity of 'warn' or higher found!
+lint: checking an invalid contract (must fail)
+
+/private/var/folders/ln/y5fq9gts5jq4pwvszj8gvv0h0000gn/T/tmp.KSNw3IxZfK/openapi/auth.yaml
+ 11:9  warning  operation-operationId  Operation must have "operationId".  paths./api/v1/health.get
+
+✖ 1 problem (0 errors, 1 warning, 0 infos, 0 hints)
+lint: invalid contract rejected as expected
+lint: ok
+run: waiting for http://127.0.0.1:49608/api/v1/health
+warning: <includes> predicate is now deprecated in favor of <contains> predicate
+Success conformance/hurl/auditoria.hurl (36 request(s) in 1305 ms)
+--------------------------------------------------------------------------------
+Executed files:    1
+Executed requests: 36 (27.5/s)
+Succeeded files:   1 (100.0%)
+Failed files:      0 (0.0%)
+Duration:          1311 ms (0h:0m:1s:311ms)
+
+run: PASS conformance/hurl/auditoria.hurl
+Success conformance/hurl/auth.hurl (44 request(s) in 1189 ms)
+--------------------------------------------------------------------------------
+Executed files:    1
+Executed requests: 44 (36.9/s)
+Succeeded files:   1 (100.0%)
+Failed files:      0 (0.0%)
+Duration:          1192 ms (0h:0m:1s:192ms)
+
+run: PASS conformance/hurl/auth.hurl
+Success conformance/hurl/catalogo.hurl (99 request(s) in 2896 ms)
+--------------------------------------------------------------------------------
+Executed files:    1
+Executed requests: 99 (34.1/s)
+Succeeded files:   1 (100.0%)
+Failed files:      0 (0.0%)
+Duration:          2902 ms (0h:0m:2s:902ms)
+
+run: PASS conformance/hurl/catalogo.hurl
+Success conformance/hurl/exportacion.hurl (29 request(s) in 5092 ms)
+--------------------------------------------------------------------------------
+Executed files:    1
+Executed requests: 29 (5.7/s)
+Succeeded files:   1 (100.0%)
+Failed files:      0 (0.0%)
+Duration:          5095 ms (0h:0m:5s:95ms)
+
+run: PASS conformance/hurl/exportacion.hurl
+Success conformance/hurl/rbac.hurl (45 request(s) in 2126 ms)
+--------------------------------------------------------------------------------
+Executed files:    1
+Executed requests: 45 (21.1/s)
+Succeeded files:   1 (100.0%)
+Failed files:      0 (0.0%)
+Duration:          2129 ms (0h:0m:2s:129ms)
+
+run: PASS conformance/hurl/rbac.hurl
+run: 5 passed, 0 failed
+exit_code=0
