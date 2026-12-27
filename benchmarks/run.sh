@@ -112,6 +112,9 @@ start_stack() {
     i=$((i + 1)); [ $i -le 120 ] || { log "the API did not become healthy"; exit 5; }
     run sleep 1
   done
+  # Laravel's image runs the queue worker as a separate role. It starts inside the API container so that both share
+  # the API limits (ADR 0003: worker included); the other two run their worker in the API process.
+  [ "$APP" != laravel ] || run docker exec -d "$API" /app/scripts/docker-entrypoint.sh worker
 }
 
 # k6 SUMMARY_NAME ENV... : one k6 container with 1 CPU; the summary lands in $WORK/SUMMARY_NAME.
