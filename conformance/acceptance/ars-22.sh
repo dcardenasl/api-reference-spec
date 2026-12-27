@@ -26,8 +26,15 @@ for app, sha in tags.items():
     try:
         x = json.load(open(f"benchmarks/results/{app}-extras.json"))
         assert x["sha"] == sha and x["image_size_bytes"] > 0, "sha and size"
-        assert len(x["cold_start_seconds"]["samples"]) == 5 and len(x["export"]["seconds"]["samples"]) == 5, "samples"
-        assert x["memory_mib"]["idle"] > 0 and x["memory_mib"]["under_load"] > 0, "memory"
+        assert x["image"] == f"ars/{app}:v0.2.0", "published tag"
+        assert x["versions"]["docker"] and x["versions"]["postgres_image"] and x["versions"]["k6"], "versions"
+        assert x["hardware"]["os"] and x["hardware"]["cpu"], "hardware"
+        memory = x["memory_mib"]
+        assert memory["load_requests_per_second"] > 0, "memory load"
+        for label, series, least in (("cold start", x["cold_start_seconds"], 5), ("export", x["export"]["seconds"], 5),
+                                     ("memory at rest", memory["idle"], 5), ("memory under load", memory["under_load"], 5)):
+            assert len(series["samples"]) >= least, f"{label} samples"
+            assert 0 < series["min"] <= series["median"] <= series["max"], f"{label} spread"
         out = open(f"docs/verification/v0.2/conformance-image-{app}.txt").read()
         assert f"sha={sha}" in out and out.rstrip().endswith("exit_code=0"), "conformance"
     except Exception as e:

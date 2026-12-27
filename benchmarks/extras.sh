@@ -3,7 +3,8 @@
 # Usage: APP_IMAGE=<image> sh benchmarks/extras.sh APP
 # Same limits as run.sh. Writes benchmarks/results/APP-extras.json and ends within 10 minutes.
 # Cold start: from `docker run` of a new container, against an already migrated database, to the first 200 of /health.
-# Memory: `docker stats` of the API container at rest and the highest sample under the products load.
+# Memory: `docker stats` samples of the API container at rest and under the products load at MEMORY_RATE requests per
+# second, a rate that every app sustains. Median, minimum and maximum of each.
 # Export: server side created_at to finished_at of an export of the seeded catalogue.
 set -eu
 cd "$(dirname "$0")/.."
@@ -11,7 +12,7 @@ HERE=$(pwd)
 APP=${1:-}
 case $APP in springboot|nestjs|laravel) ;; *) echo "usage: extras.sh springboot|nestjs|laravel" >&2; exit 2 ;; esac
 : "${APP_IMAGE:?set APP_IMAGE to the production image of the app}"
-SAMPLES=${SAMPLES:-5}; SEED_PRODUCTS=${SEED_PRODUCTS:-1000}; POOL_SIZE=${POOL_SIZE:-10}
+SAMPLES=${SAMPLES:-5}; SEED_PRODUCTS=${SEED_PRODUCTS:-1000}; POOL_SIZE=${POOL_SIZE:-10}; MEMORY_RATE=${MEMORY_RATE:-40}
 ADMIN_EMAIL=admin@example.test; ADMIN_PASSWORD=Bench-Admin-1234
 JWT_SECRET=benchmark-secret-benchmark-secret-0123456789
 NET=ars-extras-$$; DB=$NET-db; API=$NET-api; K6C=$NET-k6
@@ -58,7 +59,7 @@ k6() { # SUMMARY SCENARIO
   bounded 300 docker run --rm --name "$K6C" --network "$NET" --cpus 1 --user "$(id -u):$(id -g)" \
     -v "$HERE/benchmarks/k6:/k6:ro" -v "$WORK:/out" -e BASE_URL=http://api:8080 \
     -e "ADMIN_EMAIL=$ADMIN_EMAIL" -e "ADMIN_PASSWORD=$ADMIN_PASSWORD" -e "SUMMARY_FILE=/out/$1" -e "SCENARIO=$2" \
-    -e MODE=rate -e RATE=200 -e WARMUP=5s -e DURATION=45s -e "SEED_PRODUCTS=$SEED_PRODUCTS" \
+    -e MODE=rate -e "RATE=$MEMORY_RATE" -e WARMUP=5s -e DURATION=60s -e "SEED_PRODUCTS=$SEED_PRODUCTS" \
     grafana/k6:latest run --quiet /k6/scenarios.js
 }
 memory_mib() {
@@ -86,16 +87,16 @@ while [ "$n" -le "$SAMPLES" ]; do
 done
 log "cold start:$COLD"
 sleep 30
-IDLE=$(memory_mib)
+IDLE=""
+i=0
+while [ $i -lt 5 ]; do IDLE="$IDLE $(memory_mib)"; sleep 2; i=$((i + 1)); done
 log "seeding $SEED_PRODUCTS products"
 k6 seed.json seed || { log "seeding failed"; exit 5; }
 log "memory under load"
 k6 load.json products >/dev/null & LOAD_PID=$!
-PEAK=0; sleep 10
+LOADED=""; sleep 10
 i=0
-while [ $i -lt 8 ]; do
-  m=$(memory_mib); PEAK=$(echo "$PEAK $m" | awk '{ print ($2 > $1) ? $2 : $1 }'); sleep 3; i=$((i + 1))
-done
+while [ $i -lt 8 ]; do LOADED="$LOADED $(memory_mib)"; sleep 3; i=$((i + 1)); done
 wait "$LOAD_PID" || { log "load failed"; exit 5; }
 LOAD_PID=""
 
@@ -130,19 +131,20 @@ done
 mkdir -p benchmarks/results
 python3 -I - "$APP" \
   "$(bounded 10 docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$APP_IMAGE")" \
-  "$APP_IMAGE" "$(bounded 10 docker image inspect --format '{{.Size}}' "$APP_IMAGE")" "$COLD" "$IDLE" "$PEAK" \
+  "$APP_IMAGE" "$(bounded 10 docker image inspect --format '{{.Size}}' "$APP_IMAGE")" "$COLD" "$IDLE" "$LOADED" \
   "$EXPORTS" "$SEED_PRODUCTS" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$(git rev-parse HEAD)" \
   "$(uname -srm)" "$(sysctl -n machdep.cpu.brand_string 2>/dev/null || echo unknown)" \
-  "$(bounded 10 docker version --format '{{.Server.Version}}')" > "benchmarks/results/$APP-extras.json" <<'PY'
+  "$(bounded 10 docker version --format '{{.Server.Version}}')" \
+  "$(bounded 30 docker run --rm grafana/k6:latest version | head -n 1)" "$MEMORY_RATE" > "benchmarks/results/$APP-extras.json" <<'PY'
 import json, statistics, sys
-app, sha, image, size, cold, idle, peak, exports, products, at, spec, os_, cpu, docker = sys.argv[1:]
+app, sha, image, size, cold, idle, loaded, exports, products, at, spec, os_, cpu, docker, k6, rate = sys.argv[1:]
 def series(text):
     v = [float(x) for x in text.split()]
     return {"samples": v, "median": statistics.median(v), "min": min(v), "max": max(v)}
 print(json.dumps({"app": app, "sha": sha, "image": image, "spec_sha": spec, "finished_at": at,
-    "hardware": {"os": os_, "cpu": cpu}, "versions": {"docker": docker, "postgres_image": "postgres:19"},
+    "hardware": {"os": os_, "cpu": cpu}, "versions": {"docker": docker, "postgres_image": "postgres:19", "k6": k6},
     "image_size_bytes": int(size), "cold_start_seconds": series(cold),
-    "memory_mib": {"idle": float(idle), "under_load": float(peak)},
+    "memory_mib": {"idle": series(idle), "under_load": series(loaded), "load_requests_per_second": int(rate)},
     "export": {"products": int(products), "seconds": series(exports)}}, indent=2))
 PY
 log "wrote benchmarks/results/$APP-extras.json"
