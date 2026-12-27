@@ -13,9 +13,9 @@ itself. The goal is to build the same API in several frameworks and compare them
 
 | Framework | Repository | Status |
 | --- | --- | --- |
-| Spring Boot | [api-reference-springboot](https://github.com/dcardenasl/api-reference-springboot) | v0.1.0, passes the conformance suite |
-| NestJS | [api-reference-nestjs](https://github.com/dcardenasl/api-reference-nestjs) | v0.1.0, passes the conformance suite |
-| Laravel | [api-reference-laravel](https://github.com/dcardenasl/api-reference-laravel) | v0.1.0, passes the conformance suite |
+| Spring Boot | [api-reference-springboot](https://github.com/dcardenasl/api-reference-springboot) | v0.2.0, passes the conformance suite |
+| NestJS | [api-reference-nestjs](https://github.com/dcardenasl/api-reference-nestjs) | v0.2.0, passes the conformance suite |
+| Laravel | [api-reference-laravel](https://github.com/dcardenasl/api-reference-laravel) | v0.2.0, passes the conformance suite |
 
 ## Validating the contract and running the suite
 

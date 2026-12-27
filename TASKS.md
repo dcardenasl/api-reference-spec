@@ -5,17 +5,11 @@ Reglas en el [protocolo de trabajo](docs/protocols/protocolo-trabajo.md).
 
 ## Siguiente paso
 
-v0.1.0 cerrada en `dev` (CHANGELOG, ROADMAP, ARCHIVES y [verificación](docs/verification/v0.1.md)). Pendiente, cada
-paso con aprobación de David: commit `chore: release v0.1.0` como último de `dev`, PR de `dev` a `main`, merge, tag
-`v0.1.0` sobre `main` y comprobación de `release.yml`. Después, David decide la próxima entrega.
+v0.2.0 aprobada para publicar. David decide la próxima entrega.
 
 ## Cola activa
 
-Vacía. La cola de v0.1 está archivada en [ARCHIVES.md](ARCHIVES.md).
-
-### v0.2: comparativa de las tres referencias
-
-- [~] **ARS-20: Arnés de medición con k6.** Carril M. Depende de: ARS-19. Plan: docs/plan/2026-12-27-v0.2-implementacion.md; ADR 0003. Archivos: `benchmarks/`, `conformance/acceptance/ars-20.sh`. Aceptación: (1) benchmarks/run.sh APP SCENARIO applies the ADR 0003 limits and pool size and reseeds before each scenario. Pruebas: `sh conformance/acceptance/ars-20.sh`. (2) It covers health, product list, product creation and login with warm-up, five runs and rotating order. Pruebas: `sh conformance/acceptance/ars-20.sh`. (3) Each call writes a JSON result with SHA, versions and hardware, and ends within 10 minutes. Pruebas: `sh conformance/acceptance/ars-20.sh`. (4) A self-test without Docker shows that HTTP errors reject a run and a variation above 15% marks it inconclusive. Pruebas: `sh conformance/acceptance/ars-20.sh`. → `feat(benchmarks): add the k6 harness [ARS-20]`
+Vacía. Las colas de v0.1 y v0.2 están archivadas en [ARCHIVES.md](ARCHIVES.md).
 
 ## Versiones planificadas
 

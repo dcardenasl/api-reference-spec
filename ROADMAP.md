@@ -6,23 +6,23 @@ Este documento decide el orden y el alcance de las versiones. Lo gobierna el
 | | |
 |---|---|
 | Última revisión | 2026-12-27 |
-| Última versión publicada | v0.1.0 (2026-12-26) |
-| Próxima entrega | v0.2, comparativa (en curso) |
+| Última versión publicada | v0.2.0 (2026-12-27) |
+| Próxima entrega | Por decidir |
 
 ## Secuencia acordada
 
 | Versión | Entrega | Estado | Depende de |
 |---|---|---|---|
 | v0.1 | Especificación y suite de conformidad | Publicada v0.1.0 | Nada |
-| v0.2 | Comparativa de las tres referencias, con rendimiento | Planificada | v0.1 |
+| v0.2 | Comparativa de las tres referencias, con rendimiento | Publicada v0.2.0 | v0.1 |
 
 Estados permitidos: `Planificada` y `Publicada vX.Y.Z`. Los estados intermedios se leen en `TASKS.md`.
 
 ## Última entrega publicada
 
-**v0.1.0 (2026-12-26):** contrato OpenAPI 3.1 con 26 operaciones, dominio, suite de conformidad en Hurl con su script
-de entrada y comprobación de cobertura, reglas Spectral y dos ADR aceptados. Detalle en [CHANGELOG.md](CHANGELOG.md),
-[ARCHIVES.md](ARCHIVES.md) y [la verificación](docs/verification/v0.1.md).
+**v0.2.0 (2026-12-27):** comparativa de las tres referencias por capa y con mediciones, arnés de medición con k6,
+métricas estáticas y las reglas nuevas del contrato con sus escenarios. Detalle en [CHANGELOG.md](CHANGELOG.md),
+[ARCHIVES.md](ARCHIVES.md) y [la verificación](docs/verification/v0.2.md).
 
 ## Reserva de futuras funcionalidades
 
@@ -34,6 +34,14 @@ Ideas sin versión ni compromiso. Una línea y el motivo.
 
 Se añade una entrada por decisión, la más reciente arriba. No se borran las anteriores.
 Usa la plantilla `entrada-registro.md`.
+
+### 2026-12-27: Publicación de v0.2.0
+
+- **Decisión:** David aprueba publicar `v0.2.0`: push de `dev`, PR a `main`, merge, tag y release.
+- **Por qué ahora:** la comparativa está verificada y las tres apps ya publicaron `v0.2.0`.
+- **Fuera de alcance:** repetir la medición; la latencia queda como inconclusa por decisión de David.
+- **Renumeración:** ninguna.
+- **Entrevista:** sin entrevista nueva. Abiertos: gates `V01-COBERTURA` y `V01-SCRIPTS`.
 
 ### 2026-12-27: v0.2, comparativa de las tres referencias
 

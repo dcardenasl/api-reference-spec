@@ -5,9 +5,12 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versio
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-27
+
 ### Added
 - Comparison of the Spring Boot, NestJS and Laravel references by layer, with measurements and their limits (`docs/comparison.md`), and the decision record of the benchmark method.
 - Benchmark harness with k6 (`benchmarks/`) and static metrics script, with the raw results.
+- Conformance scenarios for the rules listed under Changed.
 
 ### Changed
 - Only names are trimmed: `description` is stored as sent and a `sku` with surrounding whitespace is `invalid_format`.
